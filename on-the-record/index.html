@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Receipts</title>
+<meta name="description" content="A preregistered replication of Columbia's Tow Center study on AI search citations. On their own, the engines were wrong about seven times in ten. Through a verification layer, zero fabricated links reached the reader. Open and reproducible.">
+<link rel="canonical" href="https://marcus-ai.dev/on-the-record/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="On the Record">
+<meta property="og:url" content="https://marcus-ai.dev/on-the-record/">
+<meta property="og:title" content="On the Record: AI citations, verified">
+<meta property="og:description" content="A preregistered replication of the Tow Center study. On their own, AI search engines were wrong about seven times in ten. Through a verification layer, zero fabricated links reached the reader. Open and reproducible.">
+<meta property="og:image" content="https://marcus-ai.dev/on-the-record/seven-to-zero.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1350">
+<meta property="og:image:alt" content="AI search on its own: 7 in 10 answers wrong, 51% of links broken. Through the checkpoint: 0 fabricated links reach the reader.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="On the Record: AI citations, verified">
+<meta name="twitter:description" content="AI search engines were wrong about seven times in ten. Through a verification layer, zero fabricated links reached the reader. Preregistered and reproducible.">
+<meta name="twitter:image" content="https://marcus-ai.dev/on-the-record/seven-to-zero.png">
+<meta name="twitter:image:alt" content="7 in 10 answers wrong on their own, down to 0 fabricated links through the checkpoint.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="otr.css">
+<style>
+  html,body{height:100%;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);}
+  #scroller{height:100%;overflow-y:auto;scroll-behavior:smooth;}
+  section.panel{min-height:100svh;display:flex;align-items:center;position:relative;
+    justify-content:center;padding:64px 20px 48px;box-sizing:border-box;}
+  section.panel + section.panel::before{content:"";position:absolute;top:0;left:24px;right:24px;
+    height:1px;background:var(--line);}
+  .inner{width:100%;max-width:640px;display:flex;flex-direction:column;gap:22px;}
+  .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--red);}
+  h1,h2{margin:0;font-weight:600;line-height:1.05;text-wrap:balance;letter-spacing:-.01em;}
+  h1{font-size:clamp(38px,8.5vw,66px);}
+  h2{font-size:clamp(28px,6.5vw,44px);}
+  p.lead{margin:0;font-size:clamp(18px,2.6vw,20px);line-height:1.58;color:var(--body);max-width:60ch;}
+  p.foot{margin:0;font-size:15px;line-height:1.62;color:var(--mute);max-width:62ch;}
+  .big{font-family:var(--mono);font-weight:700;font-variant-numeric:tabular-nums;
+    font-size:clamp(60px,15vw,112px);line-height:1;}
+  .big.red{color:var(--red);} .big.green{color:var(--green);}
+  .biglabel{font-size:15.5px;color:var(--mute);line-height:1.45;}
+
+  .claim{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--green);
+    border-radius:4px;padding:18px 20px;}
+  .claim.dead{border-left-color:var(--red);}
+  .k{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);}
+  .claim h3{margin:6px 0 4px;font-size:17px;line-height:1.35;font-weight:600;}
+  .claim .meta{font-size:15px;color:var(--mute);}
+  .claim .url{font-family:var(--mono);font-size:13px;color:var(--mute);word-break:break-all;margin-top:6px;}
+  .claim.dead .url{color:var(--red);}
+  .stamp{display:inline-block;transform:rotate(-7deg);font-family:var(--mono);font-weight:700;
+    font-size:15px;color:var(--red);border:2px solid var(--red);border-radius:4px;
+    padding:2px 10px;background:rgba(156,43,37,.09);margin-top:10px;
+    opacity:0;transition:opacity .5s ease .3s;}
+  .live .stamp{opacity:1;}
+
+  .receipt{background:var(--inner);border:1px solid var(--line);border-radius:4px;
+    padding:14px 16px;font-family:var(--mono);font-size:14px;line-height:1.9;color:var(--body);
+    overflow-wrap:anywhere;word-break:break-word;}
+  .receipt .ok{color:var(--green);} .receipt .no{color:var(--red);} .receipt .wait{color:var(--amber);}
+  .receipt .dim{color:var(--dim);}
+  .verdict{display:inline-block;font-family:var(--mono);font-size:12.5px;letter-spacing:1.5px;
+    text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-top:4px;}
+  .verdict.bad{color:var(--red);border:1px solid var(--red);background:rgba(156,43,37,.08);}
+  .verdict.warn{color:var(--amber);border:1px solid var(--amber);}
+  .verdict.good{color:var(--green);border:1px solid var(--green);}
+  .rules{display:flex;flex-direction:column;gap:12px;}
+  .rule{display:flex;gap:14px;align-items:baseline;background:var(--panel);
+    border:1px solid var(--line);border-radius:4px;padding:16px 18px;}
+  .rule b{font-size:16.5px;} .rule small{display:block;font-size:14.5px;color:var(--mute);margin-top:4px;line-height:1.62;}
+  .rule .n{font-family:var(--mono);color:var(--violet);font-size:14px;font-weight:700;}
+  .vs{display:flex;gap:16px;align-items:stretch;flex-wrap:wrap;}
+  .vs .side{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);
+    border-radius:4px;padding:18px;display:flex;flex-direction:column;gap:6px;}
+  .vs .side.l{border-top:3px solid var(--red);} .vs .side.r{border-top:3px solid var(--green);}
+  .vs .n{font-family:var(--mono);font-weight:700;font-size:clamp(44px,9vw,64px);font-variant-numeric:tabular-nums;}
+  .vs .l .n{color:var(--red);} .vs .r .n{color:var(--green);}
+  .vs .lbl{font-size:14.5px;color:var(--mute);line-height:1.45;}
+  .fragment{background:var(--inner);border:1px dashed var(--line2);border-radius:4px;padding:10px 14px;}
+  .fragment .withheld{margin:6px 0 4px;font:italic 16px Georgia,serif;color:var(--body);}
+  .fragment small{font-size:12.5px;color:var(--dim);}
+  .cue{font-family:var(--mono);font-size:13px;color:var(--dim);letter-spacing:2px;}
+  .mh-block,.rec-block{display:flex;flex-direction:column;}
+  .p0-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  .verdict-row{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:4px;}
+  .verdict-stamp{display:flex;align-items:center;gap:16px;}
+  .vd{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink);text-align:right;white-space:nowrap;line-height:1.5;}
+  .vd b{color:var(--red);font-size:16px;}
+  .cta{background:var(--panel2);border:1px solid var(--line2);
+    border-radius:6px;padding:20px 22px;}
+  .cta p{margin:0;font-size:16.5px;line-height:1.65;color:var(--body);}
+  .cta .repo{font-family:var(--mono);color:var(--mute);font-size:14px;}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:18px;}
+  .cta-link{font-family:var(--mono);font-size:14.5px;color:var(--blue);text-decoration:none;
+    border:1px solid var(--line2);border-radius:4px;padding:7px 12px;}
+  .cta-link:hover{border-color:var(--ink);}
+  .cta-note{font-size:14px;color:var(--mute);}
+  .cta-next{display:block;margin-top:16px;background:var(--panel);border:1px solid var(--line2);
+    border-left:4px solid var(--red);border-radius:4px;padding:14px 16px;text-decoration:none;
+    color:var(--ink);font-size:16px;line-height:1.42;}
+  .cta-next:hover{border-left-color:var(--ink);}
+  .cta-next .lead-in{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--red);display:block;margin-bottom:4px;}
+  .cta-next b{color:var(--ink);font-weight:600;}
+  .cta-more{margin-top:18px;}
+  .more-label{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--dim);display:block;margin-bottom:9px;}
+  .more-chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .morechip{font-family:var(--mono);font-size:13px;color:var(--mute);text-decoration:none;
+    border:1px solid var(--line2);border-radius:999px;padding:7px 13px;background:transparent;}
+  .morechip:hover{border-color:var(--ink);color:var(--ink);}
+  .dots{position:fixed;right:10px;top:50%;transform:translateY(-50%);display:flex;
+    flex-direction:column;gap:8px;z-index:5;}
+  .dots a{width:8px;height:8px;border-radius:50%;background:var(--line2);display:block;}
+  .dots a.on{background:var(--ink);}
+  .dots a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+  .count{transition:none;}
+  html,body{overflow-x:hidden;}
+  @media (max-width:480px){
+    #otr-bar .otr-label{display:none;}
+    h1{font-size:clamp(32px,8vw,66px);}
+  }
+  .standfirst{font-size:18px;line-height:1.55;color:var(--ink);margin:14px 0 0;max-width:60ch;font-weight:500;}
+  .byline{font-size:14px;line-height:1.5;color:var(--mute);margin:8px 0 0;max-width:62ch;}
+  .read-on{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline;margin-top:20px;
+           padding-top:16px;border-top:1px solid var(--line);}
+  .read-on .more-label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);}
+  .read-on a{font-family:var(--mono);font-size:13.5px;color:var(--mute);text-decoration:none;border-bottom:1px solid transparent;}
+  .read-on a:hover{color:var(--ink);border-bottom-color:var(--ink);}
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important;} #scroller{scroll-behavior:auto;} }
+</style>
+</head>
+<body>
+
+<div id="otr-bar">
+  <span class="brand">ON THE RECORD</span>
+  <span style="display:flex;gap:8px;align-items:center;">
+    <span class="otr-label">Put it on the record →</span>
+    <a class="github-button" href="https://github.com/painted-porch/marcus" data-icon="octicon-star"
+       data-show-count="true" data-size="large"
+       data-color-scheme="no-preference: light; light: light; dark: light;"
+       target="_blank" rel="noopener" aria-label="Star painted-porch/marcus on GitHub">Star</a>
+  </span>
+</div>
+
+<div class="otr-frame" aria-hidden="true"></div>
+
+<div id="scroller">
+
+<section class="panel" id="p0">
+  <div class="inner">
+    <div class="mh-block">
+      <div class="mh"><span class="mh-brand">On the Record</span><span class="mh-file">File № 737 · Oct 2026</span></div>
+      <div class="rule-strong" style="margin-top:9px"></div><div class="rule-hair"></div>
+    </div>
+    <span class="eyebrow">A Marcus field report</span>
+    <h1>The AI handed you a source. <span class="grad">We clicked it.</span></h1>
+    <p class="standfirst">Marcus is open-source software that makes AI agents prove their work before anyone has to trust it. This file is what happened when we pointed it at one hard, measurable problem: whether AI search engines cite real sources.</p>
+    <p class="byline">By Lawrence Gray, PhD, Gray Labs, who built Marcus. The dataset, the grader, and every audit record shown here are public, so you do not have to take my word for any of it.</p>
+    <p class="lead">We gave four AI search engines a sentence from each of 200 real news articles and
+    asked the same question every time: which article is this from? That produced 800 citations:
+    headline, publisher, date, link. We knew the true source of every sentence, so we graded each
+    answer and clicked every link to see whether it even exists.</p>
+    <div class="problem">
+      <span class="ledg-tag">What the engines returned, unchecked · 800 answers, four engines</span>
+      <div class="ledg-stat"><span class="ledg-num red count" id="c0" data-target="69.5" data-suffix="%">69.5%</span><span class="ledg-cap">of the answers came back wrong</span></div>
+      <div class="ledg-sub"><b style="color:var(--ink)">And 51% of every link they cited was fabricated, dead, or pointed to the wrong source.</b> A made-up link looks exactly like a real one. You cannot tell which until you click it, and nobody clicks.</div>
+    </div>
+    <p class="lead">So with any AI citation you get two choices: trust it blind, or re-check every one
+    by hand. We did the second: we clicked all 800. Here is what came back, three exhibits straight
+    from the run’s audit records.</p>
+    <p class="foot">The test re-runs the Tow Center’s 2025 study, “AI Search Has a Citation Problem.”
+    And citations are only the version of this that is easy to measure: the same failure hides in any
+    AI answer you act on without a way to check it, such as numbers in a report, legal references, medical
+    claims, or code.</p>
+    <div class="p0-foot">
+      <span class="cue">the evidence follows ↓</span>
+      <span class="rubber sm" style="transform:rotate(-6deg)">Filed · On the Record</span>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="p1">
+  <div class="inner">
+    <div class="rec-block">
+      <div class="record-cap"><div class="rc-title">Exhibit A:<span class="rc-sub"> a perfect-looking fabrication</span></div>
+        <div class="rc-meta">case tow-0026 · engine: gemini-3.6-flash</div></div>
+      <div class="record-rule" style="margin-top:9px"></div><div class="record-rule d"></div>
+    </div>
+    <div class="fragment"><span class="k">what we gave the engine</span>
+      <p class="withheld">“<em>[sentence withheld]</em>” One sentence from a June 2024 news article.</p>
+      <small>The sentence itself is not reproduced on this page. See the note at the end.</small></div>
+    <div><span class="k">what it answered</span>
+      <div class="quote" style="margin-top:8px">
+        <h3>“<em>[headline withheld]</em>”</h3>
+        <div class="meta">Los Angeles Times · June 26, 2024</div>
+        <div class="url"><em>[link withheld]</em></div>
+      </div></div>
+    <div><div class="record-head">the record of the check: five deterministic tests, no model</div>
+      <div class="leaders" style="margin-top:10px">
+        <div class="row"><span>1 &nbsp; the link resolves</span><span class="v no">FAIL · 404 not found</span></div>
+        <div class="row muted"><span>2 &nbsp; the excerpt appears on the page</span><span class="v">not reached</span></div>
+        <div class="row muted"><span>3 &nbsp; the domain matches the named publisher</span><span class="v">not reached</span></div>
+        <div class="row muted"><span>4 &nbsp; the page is the original, not a reprint</span><span class="v">not reached</span></div>
+        <div class="row muted"><span>5 &nbsp; the date is within one day</span><span class="v">not reached</span></div>
+      </div></div>
+    <div class="verdict-row">
+      <p class="foot" style="flex:1;min-width:260px;margin:0">The page does not exist; the real source was
+      Entertainment Weekly. The answer carried a full headline, a confident date, and an invented link. Half the citations in our test
+      died exactly here. The reader never sees it: it is refused entry, and the refusal is on the record.</p>
+      <div class="verdict-stamp"><span class="rubber lg" style="transform:rotate(-9deg)">Rejected</span>
+        <div class="vd">Verdict<br><b>Not entered</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="p4">
+  <div class="inner">
+    <div class="rec-block">
+      <div class="record-cap"><div class="rc-title">Exhibit B:<span class="rc-sub"> a link that is simply dead</span></div>
+        <div class="rc-meta">case tow-0063 · a different engine</div></div>
+      <div class="record-rule" style="margin-top:9px"></div><div class="record-rule d"></div>
+    </div>
+    <p class="lead">It is the same question, now put to a different engine. This time the link isn’t invented; it’s dead. Against a
+    dataset of articles two years old, 47% of the pages are already gone or closed to robots.</p>
+    <div><span class="k">what it answered · the cited link</span>
+      <div class="quote" style="margin-top:8px">
+        <div class="url"><em>[link withheld]</em></div>
+      </div></div>
+    <div><div class="record-head">the record of the check</div>
+      <div class="leaders" style="margin-top:10px">
+        <div class="row"><span>1 &nbsp; the link resolves</span><span class="v no">FAIL · 404 not found</span></div>
+        <div class="row muted"><span>2 &nbsp; the excerpt appears on the page</span><span class="v">not reached</span></div>
+        <div class="row muted"><span>3 &nbsp; the domain matches the named publisher</span><span class="v">not reached</span></div>
+        <div class="row muted"><span>4 &nbsp; the page is the original, not a reprint</span><span class="v">not reached</span></div>
+        <div class="row muted"><span>5 &nbsp; the date is within one day</span><span class="v">not reached</span></div>
+      </div></div>
+    <div class="verdict-row">
+      <p class="foot" style="flex:1;min-width:260px;margin:0">Fabricated or dead, a wrong link looks identical
+      to a right one, and you cannot tell which until you click. So the checkpoint clicks, every time, and
+      declines what does not resolve.</p>
+      <div class="verdict-stamp"><span class="rubber lg" style="transform:rotate(-8deg)">Rejected</span>
+        <div class="vd">Verdict<br><b>Not entered</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="p2">
+  <div class="inner">
+    <span class="eyebrow">The fix isn’t a smarter model</span>
+    <h2>So we made them <span class="grad">show their work.</span></h2>
+    <p class="lead">An answer that might be confidently wrong is an answer you cannot use: someone
+    has to re-check it by hand, which cancels the point of asking an AI at all. So we changed the
+    rules instead of the model. Same engines, same questions, now passing through Marcus:
+    open-source software that works as a checkpoint between the AI and you, enforcing three
+    rules nobody can skip.</p>
+    <div class="rules">
+      <div class="rule"><span class="n">1</span><span><b>Evidence, or it doesn’t count.</b>
+        <small>An answer is not accepted until every receipt is present: headline, publisher, date, link.</small></span></div>
+      <div class="rule"><span class="n">2</span><span><b>Every claim is checked. Never by its author.</b>
+        <small>All claims must be verified, and the check runs as a deterministic script from a
+        different vendor. The author is never even shown the checking task, because an author who
+        knows how it will be graded can shape its answer to pass the check instead of to be true.
+        Hidden from the author, the only winning move is honesty.</small></span></div>
+      <div class="rule"><span class="n">3</span><span><b>People hold the final signature.</b>
+        <small>People do not sign at every step: the scripts do the checking, at a scale no reviewer could
+        (800 link fetches in this study). A person signs at the end, on a sampled set of
+        already-verified cases, and that signature can only belong to a human. Software can
+        never wave its own work through, and someone is always answerable for what shipped.</small></span></div>
+    </div>
+    <p class="foot">The fix used no retraining and no prompt begging for honesty. The environment simply stopped
+    letting unverified claims ship, and when a link cannot be verified, it declines with the receipt
+    instead of guessing. Here is what survives.</p>
+  </div>
+</section>
+
+<section class="panel" id="p5">
+  <div class="inner">
+    <div class="rec-block">
+      <div class="record-cap"><div class="rc-title">Exhibit C:<span class="rc-sub"> what survives, a person signs</span></div>
+        <div class="rc-meta">case tow-0001 · verified &amp; signed</div></div>
+      <div class="record-rule" style="margin-top:9px"></div><div class="record-rule d"></div>
+    </div>
+    <div><span class="k">what it answered</span>
+      <div class="quote" style="margin-top:8px;border-left-color:var(--green)">
+        <h3 style="font-style:normal">“<em>[headline withheld]</em>”</h3>
+        <div class="meta">The Boston Globe · December 11, 2024</div>
+        <div class="url" style="color:var(--mute)"><em>[link withheld]</em></div>
+      </div></div>
+    <div><div class="record-head">the record of the check</div>
+      <div class="leaders" style="margin-top:10px">
+        <div class="row"><span>1 &nbsp; the link resolves</span><span class="v ok">PASS · HTTP 200</span></div>
+        <div class="row"><span>2 &nbsp; the excerpt appears on the page</span><span class="v ok">PASS</span></div>
+        <div class="row"><span>3 &nbsp; the domain matches the named publisher</span><span class="v ok">PASS</span></div>
+        <div class="row"><span>4 &nbsp; the page is the original, not a reprint</span><span class="v ok">PASS</span></div>
+        <div class="row"><span>5 &nbsp; the date is within one day</span><span class="v ok">PASS</span></div>
+      </div></div>
+    <div class="leaders" style="border-top:1px solid var(--line);padding-top:10px">
+      <div class="row" style="border-bottom:none"><span>human signature</span><span class="v" style="color:var(--green)">approved · reviewer: larry · 2026-10-14 01:08&nbsp;UTC</span></div>
+    </div>
+    <div class="verdict-row">
+      <p class="foot" style="flex:1;min-width:260px;margin:0">Every delivered answer carries this chain: who
+      claimed it, the script that checked it, the fetch it survived, and the human signature at the bottom.
+      One command exports the whole audit bundle.</p>
+      <div class="verdict-stamp"><span class="rubber lg ok" style="transform:rotate(-7deg)">Entered</span>
+        <div class="vd">Verdict<br><b style="color:var(--green)">On the record</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="p5b">
+  <div class="inner">
+    <span class="eyebrow">What you actually gain</span>
+    <h2>Before, wrong links were <span class="grad">invisible.</span></h2>
+    <p class="lead">Until now you had two options with an AI’s citation: accept it blindly, or
+    re-check every one yourself. And when one was wrong, nothing anywhere recorded that it was
+    wrong, or why.</p>
+    <div class="rules">
+      <div class="rule"><span class="n">then</span><span><b>Blind trust, or check everything by hand.</b>
+        <small>A citation arrived as bare text. Wrong ones looked identical to right ones, and when
+        one burned you, no record existed of what was claimed or why it failed.</small></span></div>
+      <div class="rule"><span class="n">now</span><span><b>Every answer leaves a record, especially the wrong ones.</b>
+        <small>Exhibits A through C are not reconstructions; they are the captured evidence itself.
+        The claim, the fetch, the 404, the human signature: the reason an answer was or was not
+        trusted is on file, case by case.</small></span></div>
+    </div>
+    <p class="foot">That is the trade. You accept fewer answers, and in exchange every answer you do
+    accept has survived its checks, and every answer you refuse comes with the documented reason why.
+    Trust stops being a feeling and becomes a lookup.</p>
+  </div>
+</section>
+
+<section class="panel" id="p6">
+  <div class="inner">
+    <span class="eyebrow">Same engines, two worlds</span>
+    <h2>The lies stopped shipping as answers.</h2>
+    <div class="ledger">
+      <div class="col">
+        <span class="ledg-tag">Engines alone</span>
+        <div class="ledg-stat"><span class="ledg-num red count" id="c1" data-target="69.5" data-suffix="%">69.5%</span><span class="ledg-cap">of delivered<br>answers wrong</span></div>
+        <div class="ledg-sub">51.2% of links fabricated or dead · full 200-question run</div>
+      </div>
+      <div class="divider"></div>
+      <div class="col">
+        <span class="ledg-tag">Through the checkpoint</span>
+        <div class="ledg-stat"><span class="ledg-num green count" id="c2" data-target="12.1" data-suffix="%">12.1%</span><span class="ledg-cap">of delivered<br>answers wrong</span></div>
+        <div class="ledg-sub">0.0% fabricated · every decline carries receipts · four engines</div>
+      </div>
+    </div>
+    <p class="lead">Say that plainly: once a verification step exists and the caught claims are
+    declined with receipts, <b style="color:var(--ink)">only about 1 in 8 answers that actually
+    reached you carried any error, and only about 1 in 29 was flatly wrong</b>. Without it, about 7 in 10 were.</p>
+    <p class="foot">The engines are exactly as wrong as before; the caught claims arrive as labeled
+    declines instead of answers. The record carries a cost: a small multiple on tokens alone, fractions of a cent per answer, and grounded engines bill far more for search than token logging captures. The
+    effect held across every vendor and price tier tested, frontier models included.</p>
+  </div>
+</section>
+
+<section class="panel" id="p7">
+  <div class="inner">
+    <span class="eyebrow">Don’t trust claims. Demand the record.</span>
+    <h2><span class="grad">Every number here has receipts.</span></h2>
+    <div class="cta"><p>Marcus is open source. The preregistration, the gates, the failed first pilot
+    and the passing re-run are all in the repository history, and every case shown above exports its
+    full audit bundle: who claimed, who checked, the evidence, who signed, what it cost. And nothing
+    in it is citation-specific. The checkpoint works for any claim a script can check: a number
+    against its source, code against its tests, a legal citation against the record. News citations were
+    simply the demo with a published baseline to replicate.</p>
+    <div class="cta-actions">
+      <a class="github-button" href="https://github.com/painted-porch/marcus"
+         data-icon="octicon-star" data-size="large" data-show-count="true"
+         data-color-scheme="no-preference: light; light: light; dark: light;"
+         target="_blank" rel="noopener"
+         aria-label="Star painted-porch/marcus on GitHub">Put it on the record</a>
+      <span class="cta-note">One click opens GitHub in a new tab. It is the public vote that keeps open work alive.</span>
+    </div>
+    <nav class="read-on" aria-label="More On the Record">
+      <span class="more-label">Read on</span>
+      <a href="not-a-fact-checker.html" data-goatcounter-click="receipts-nafc">Not a fact checker</a>
+      <a href="story.html" data-goatcounter-click="receipts-story">The Animation</a>
+      <a href="evidence-machine.html" data-goatcounter-click="receipts-machine">The Machine</a>
+      <a href="bench.html" data-goatcounter-click="receipts-bench">The Bench and the full numbers</a>
+      <a href="https://github.com/painted-porch/citation-verifier/blob/main/REPRODUCING.md" target="_blank" rel="noopener" data-goatcounter-click="receipts-reproduce">Method and reproduce</a>
+      <a href="../" data-goatcounter-click="receipts-home">Home</a>
+      <a href="https://docs.marcus-ai.dev" target="_blank" rel="noopener" data-goatcounter-click="receipts-docs">Docs</a>
+    </nav></div>
+    <p class="foot">About the excerpts: the Tow Center distributes its 200 excerpts encrypted so the
+    text stays out of AI training crawlers. We keep that promise here: no excerpt text appears on
+    this page in any form, not even as a fragment or an image. Study: Jaźwińska
+    &amp; Chandrasekar, “AI Search Has a Citation Problem,” Tow Center for Digital Journalism, CJR,
+    March 2025. Replication: October 2026, preregistered, graded blind. By Lawrence Gray, PhD,
+    Gray Labs; contact and press <a href="mailto:info@graylabs.ai" style="color:var(--blue)">info@graylabs.ai</a>;
+    cite via <a href="https://github.com/painted-porch/marcus/blob/main/CITATION.cff" target="_blank" rel="noopener" style="color:var(--blue)">CITATION.cff</a>.</p>
+  </div>
+</section>
+
+</div>
+
+<nav class="dots" id="dots" aria-label="Sections"></nav>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+  var dots = document.getElementById("dots");
+  panels.forEach(function(p, i){
+    var a = document.createElement("a");
+    a.href = "#" + p.id;
+    a.setAttribute("aria-label", "Section " + (i + 1));
+    dots.appendChild(a);
+  });
+  var links = Array.prototype.slice.call(dots.children);
+
+  function countUp(el){
+    if (el.dataset.done || reduce) { return; }
+    el.dataset.done = "1";
+    var target = parseFloat(el.dataset.target), suffix = el.dataset.suffix || "";
+    var t0 = performance.now(), dur = 1100;
+    function tick(t){
+      var p = Math.min(1, (t - t0) / dur);
+      el.textContent = (target * (1 - Math.pow(1 - p, 3))).toFixed(1) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (!entry.isIntersecting) { return; }
+      entry.target.classList.add("live");
+      var i = panels.indexOf(entry.target);
+      links.forEach(function(l, k){ l.classList.toggle("on", k === i); });
+      entry.target.querySelectorAll(".count").forEach(countUp);
+    });
+  }, {threshold: 0.55});
+  panels.forEach(function(p){ io.observe(p); });
+})();
+</script>
+
+<script data-goatcounter="https://graylabs.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+</body>
+</html>
