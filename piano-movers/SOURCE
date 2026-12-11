@@ -1,5 +1,5 @@
 piano-movers (https://github.com/painted-porch/piano-movers)
-8a610ff5811e3d7fa3805fdeb2328db1c30696bd
-the pages built by site/build.py --publish and copied from site/piano-movers/ at a252e7b, 2026-12-10T18:35Z; the front-page card updated from 8a610ff, 2026-12-11 (the pages did not change)
+7e07465d402393e1071da08d9f28dad9ae803a98
+the pages built by site/build.py --publish and copied from site/piano-movers/ at 854f3df (branch narrower-claim), 2026-12-11, with the story corrected to the narrower claim (Exhibit G); the front-page card from site/front-page-card.html at 7e07465
 This directory is a copy. Edit site/ in that repository, rebuild with site/build.py --publish and copy again; do not edit here.
 The front-page card comes from site/front-page-card.html in that repository.
