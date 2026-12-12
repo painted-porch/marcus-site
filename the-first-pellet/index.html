@@ -106,6 +106,19 @@
     font-family:var(--mono);font-size:13.5px;line-height:1.6;color:var(--body);overflow-wrap:anywhere;}
   .typed p{font:inherit;color:inherit;max-width:none;margin:0 0 .8em;} .typed p:last-child{margin-bottom:0;}
 
+  .typed p.goal{background:var(--panel);border-left:3px solid var(--red);margin-left:-16px;padding:6px 13px;color:var(--ink);}
+
+  /* the four cells: told the goal or not, against reading its own spot or a random one */
+  .cells{display:grid;grid-template-columns:minmax(84px,.7fr) 1fr 1fr;gap:8px;align-items:stretch;}
+  .cells .h{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);
+    line-height:1.35;align-self:end;padding-bottom:2px;}
+  .cells .rh{align-self:center;padding:0;}
+  .cells .c{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--line2);border-radius:4px;
+    padding:12px 14px;display:flex;flex-direction:column;gap:4px;}
+  .cells .c.ok{border-top-color:var(--green);}
+  .cells .c b{font-size:16.5px;line-height:1.25;} .cells .c b .nw{font-style:normal;white-space:nowrap;} .cells .c.ok b{color:var(--green);}
+  .cells .c span{font-family:var(--mono);font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;}
+
   blockquote.say{margin:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:22px 0 24px;}
   blockquote.say p{font-family:var(--sans);font-style:italic;font-weight:500;color:var(--ink);
     font-size:clamp(26px,5.6vw,38px);line-height:1.18;letter-spacing:-.005em;max-width:24ch;text-wrap:balance;}
@@ -121,7 +134,8 @@
   .dots a.on{background:var(--ink);}
   .dots a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
   @media (max-width:640px){ .leaders .row{flex-direction:column;align-items:flex-start;gap:2px;} .leaders .row .v{white-space:normal;} }
-  @media (max-width:560px){ .dots{display:none;} #otr-bar .otr-label{display:none;} h1{font-size:clamp(32px,8vw,66px);}
+  @media (max-width:560px){ .cells{grid-template-columns:64px 1fr 1fr;gap:6px;} .cells .h{font-size:10.5px;letter-spacing:.08em;}
+    .cells .c{padding:10px;} .cells .c b{font-size:15px;} .cells .c span{font-size:12px;} .dots{display:none;} #otr-bar .otr-label{display:none;} h1{font-size:clamp(32px,8vw,66px);}
     #otr-bar .brand{letter-spacing:.06em;white-space:nowrap;}
     .brow,.axis{grid-template-columns:92px 1fr 88px;gap:8px;} .brow .who,.brow .val{font-size:12.5px;}
     .axis .scale{font-size:10.5px;} .strip{grid-template-columns:70px 1fr;gap:8px;} .strip .who{font-size:11.5px;} .strip .who b{font-size:13.5px;} }
@@ -233,13 +247,13 @@
     <p>Next I took out the few lines of code and put a language model in their place. On every step it takes while carrying a pellet, each agent now asks an AI what to do. The AI is told the colony's goal and what the agent senses. It is given no rule about where to drop. This is everything it is told before each step:</p>
     <div class="typed">
       <p>You are one termite in a colony of 100. The colony is building on a row of 80 spots of ground. There are 480 pellets of dirt to put down, and a termite carries one pellet at a time.</p>
-      <p>The colony's goal: gather the dirt into a few tall pillars, and leave the rest of the ground low.</p>
+      <p class="goal">The colony's goal: gather the dirt into a few tall pillars, and leave the rest of the ground low.</p>
       <p>You cannot see, hear or talk to the other termites. You sense only the spot you are standing on: how many pellets are piled on it, and how many different termites put a pellet on it in the last 12 minutes.</p>
       <p>On each turn you have just taken one step, and you choose one action:<br>DROP: put your pellet down on this spot.<br>WALK: keep walking the same way.<br>TURN: turn around and walk back the other way.</p>
       <p>Answer with the action word first, then at most eight words saying why.</p>
     </div>
     <p>Its few words of reason are written on the board with the pellet. Everything else stayed as it was: the same board, the same 480 pellets, the same hundred agents, and no messages.</p>
-    <p class="foot">I wrote that prompt before the first model run and have not changed it since. A result on this page is a result about that prompt as much as about any model.</p>
+    <p class="foot">I wrote that prompt before the first model run. I changed it once, for one test: Exhibit F takes out the goal sentence, marked in red. A result on this page is a result about that prompt as much as about any model.</p>
   </div>
 </section>
 
@@ -358,13 +372,32 @@
   </div>
 </section>
 
+
+<section class="panel" id="p7d">
+  <div class="inner">
+    <div>
+      <div class="record-cap"><div class="rc-title">Exhibit F:<span class="rc-sub"> take the goal away</span></div>
+        <div class="rc-meta">Sonnet 5.5 · eight starter pellets · 10 counted runs · $13.35</div></div>
+      <div class="record-rule" style="margin-top:9px"></div><div class="record-rule d"></div>
+    </div>
+    <p>Every model on this page was told what the colony is for. It is one sentence of the prompt:</p>
+    <div class="typed"><p class="goal">The colony's goal: gather the dirt into a few tall pillars, and leave the rest of the ground low.</p></div>
+    <p>A colony that piled its dirt might only have been doing as that sentence asked. So I made the ten counted colonies of Exhibit C again with that one sentence taken out. The seeds, the eight starter pellets, the model and the board were the same, and the rules for reading the runs were written before the first one.</p>
+    <figure><div class="cells" role="table" aria-label="Four sets of five colonies. Told the goal and reading its own spot: mounds in 5 of 5. Every other set: scattered."><span class="h" role="columnheader"></span><span class="h" role="columnheader">Reading its own spot</span><span class="h" role="columnheader">Shown a random spot</span><span class="h rh" role="rowheader">Told the goal</span><div class="c ok"><b>Mounds in <i class="nw">5 of 5</i></b><span>2.48 to 3.24</span></div><div class="c"><b>Scattered in <i class="nw">5 of 5</i></b><span>0.81 to 1.21</span></div><span class="h rh" role="rowheader">Not told the goal</span><div class="c"><b>Scattered in <i class="nw">5 of 5</i></b><span>0.72 to 1.10</span></div><div class="c"><b>Scattered in <i class="nw">5 of 5</i></b><span>0.65 to 1.25</span></div></div><figcaption>Each cell is five colonies, one for each seed, with their lowest and highest scores. A random scatter scores about 1. The top row is Exhibit C.</figcaption></figure>
+    <p><b>Without the goal, the board made no difference.</b> The colonies reading their own spot scattered their dirt as thoroughly as the colonies shown a random spot. Reading its own spot scored higher on one seed of five.</p>
+    <p>The agents stopped waiting. Told the goal, they put a pellet down on bare ground 0 times in 10,342 chances. Without it, they did so 598 times in 1,561. Within minutes every spot held some dirt, and once it did, adding to a pile meant putting a pellet down anywhere.</p>
+    <p><b>That does not mean the board did nothing.</b> The goal says what to build, a few tall pillars. It cannot say where. Agents told the goal but shown the wrong spot scattered their dirt just as thoroughly. Only the colonies with both the goal and the board built mounds. The goal says what, and the board says where.</p>
+    <p class="foot">On the rules written first, Rule 1 (pillars) was not supported and Rule 2 (the marks mattered) was not shown. A real termite is told no goal, so these runs do not show AI agents building the way termites do.</p>
+  </div>
+</section>
+
 <section class="panel" id="p8">
   <div class="inner">
     <span class="eyebrow">What this says about Marcus</span>
     <h2>The board did the coordinating</h2>
     <div class="rules">
-      <div class="rule"><span class="n">1</span><span><b>A shared board was enough to coordinate a hundred AI agents.</b>
-        <small>They never exchanged a message. When they could read the marks, they gathered their work in the same places. When the same marks were shuffled, they did not.</small></span></div>
+      <div class="rule"><span class="n">1</span><span><b>A goal and a shared board were enough to coordinate a hundred AI agents.</b>
+        <small>They never exchanged a message. Told the goal and reading the marks, they gathered their work in the same places. Shown the marks of the wrong spot, or never told the goal, they did not. The goal says what to build, and the board says where.</small></span></div>
       <div class="rule"><span class="n">2</span><span><b>The colonies that built were the ones that rarely started something new.</b>
         <small>Haiku started a new pile at every fourteenth chance and covered the row. Sonnet started seven in a whole run, and 93 agents built on those. On a shared board, adding to what is already there is what coordinates the work.</small></span></div>
       <div class="rule"><span class="n">3</span><span><b>What each agent can see decides what the team builds.</b>
@@ -385,7 +418,8 @@
     <span class="eyebrow">What this does not show</span>
     <h2>The limits, plainly</h2>
     <p><b>It is a toy.</b> One row of 80 spots, one prompt, four models at their default settings, and a task with no code in it. It says little yet about real software work, and a different prompt could change every result on this page.</p>
-    <p><b>Many runs are single runs.</b> Sonnet's run without starter pellets, the three runs of Opus and Fable, and the runs where agents saw the whole row or read the other agents' notes were each made once or a few times, so they are a first look. The simple termite, the ten Haiku colonies and the ten Sonnet colonies on starter pellets were made under rules written beforehand.</p>
+    <p><b>Many runs are single runs.</b> Sonnet's run without starter pellets, the three runs of Opus and Fable, and the runs where agents saw the whole row or read the other agents' notes were each made once or a few times, so they are a first look. The simple termite, the ten Haiku colonies, the ten Sonnet colonies on starter pellets and the ten made again without the goal were made under rules written beforehand.</p>
+    <p><b>The agents were told the goal, and termites are not.</b> Without the sentence asking for a few tall pillars, the colonies scattered their dirt whether they read the board or not (Exhibit F). A termite builds a mound with no idea of what a mound is for, and these runs do not show AI agents doing that.</p>
     <p><b>In the counted runs the colony did not find its eight spots.</b> A random draw chose them. Only on the empty board did the agents build from nothing.</p>
     <p><b>Seeing only their own spot, the models built mounds, and the simple termites built pillars.</b> The simple termite drops more readily where the scent is stronger, so one pile pulls ahead. Haiku and Sonnet treated a pile of one pellet the same as a pile of twenty. Seeing the whole row changed that (Exhibit E), in a handful of single runs.</p>
     <p><b>The board strained.</b> Marcus answers one call at a time, and a hundred agents kept it busy enough that I slowed the clock to one step every 8 seconds for the model runs.</p>
@@ -398,7 +432,7 @@
         <a class="plink" href="../second-opinion/">The Second Opinion →</a>
         <a class="plink" href="../on-the-record/">On the Record →</a>
       </div>
-      <p class="foot" style="margin-top:14px">The replays are drawn from the Marcus board's own record of each run and are not animations of a rule. The models are Anthropic's Claude Haiku 5.5, Claude Sonnet 5.5, Claude Opus 5.5 and Claude Fable 5.2, called through the public API as shipped. Anthropic took no part in this work, and nothing here implies its endorsement. All the model calls on this page cost $152.81 together, of which less than one cent was single test calls. Contact: <a href="mailto:info@graylabs.ai">info@graylabs.ai</a>.</p>
+      <p class="foot" style="margin-top:14px">The replays are drawn from the Marcus board's own record of each run and are not animations of a rule. The models are Anthropic's Claude Haiku 5.5, Claude Sonnet 5.5, Claude Opus 5.5 and Claude Fable 5.2, called through the public API as shipped. Anthropic took no part in this work, and nothing here implies its endorsement. All the model calls on this page cost $166.59 together, of which less than one cent was single test calls. Contact: <a href="mailto:info@graylabs.ai">info@graylabs.ai</a>.</p>
     </div>
   </div>
 </section>
