@@ -1,5 +1,5 @@
 piano-movers (https://github.com/painted-porch/piano-movers)
-7e07465d402393e1071da08d9f28dad9ae803a98
-the pages built by site/build.py --publish and copied from site/piano-movers/ at 854f3df (branch narrower-claim), 2026-12-11, with the story corrected to the narrower claim (Exhibit G); the front-page card from site/front-page-card.html at 7e07465
+7135a585dea11a4201f22f14e330e7abef521f74
+the pages built by site/build.py --publish and copied from site/piano-movers/ at 7135a58 (main), 2026-12-12: the paper's year corrected to December 2024 at Ofer Feinerman's request, and the reworded grip agents' result worded as stalled in all 3 runs (it had printed the solved count, "0 times in 3"); the front-page card from site/front-page-card.html at 7135a58, unchanged in content
 This directory is a copy. Edit site/ in that repository, rebuild with site/build.py --publish and copy again; do not edit here.
 The front-page card comes from site/front-page-card.html in that repository.
