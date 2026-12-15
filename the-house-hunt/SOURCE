@@ -1,0 +1,5 @@
+painted-porch/honeybee-swarm (private)
+8eacbd285409e418c1ec3d911ff00698004787f6
+the pages built by site/build.py --publish and copied from site/the-house-hunt/ at 8eacbd2 (main, PR #4), 2026-12-15; the front-page card from site/front-page-card.html at 8eacbd2
+This directory is a copy. Edit site/ in that repository, rebuild with site/build.py --publish and copy again; do not edit here.
+The front-page card comes from site/front-page-card.html in that repository.

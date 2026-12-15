@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Replay: a swarm chooses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+:root{--bg:#e6e4db;--panel:#f0efe8;--inner:#dedcd1;--ink:#201c16;--body:#352f24;--mute:#584d39;--line:rgba(32,28,22,.30);--line2:rgba(32,28,22,.48);--red:#9c2b25;}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%;}
+.strip{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:7px 10px 0;font-family:'Courier Prime','Courier New',monospace;font-size:12.5px;line-height:1.2;color:var(--mute);}
+#replay-time{font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#replay-toggle{font:inherit;color:var(--ink);background:rgba(240,239,232,.9);border:1px solid var(--line2);border-radius:3px;
+  padding:3px 9px 2px;cursor:pointer;flex:none;}
+#replay-toggle:hover{border-color:var(--ink);}
+#replay-toggle:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+</style>
+<canvas id="replay" role="img" aria-label="A replay of a real run: 200 AI scouts choosing between five nest boxes through a Marcus board. Box 4 is the big-entrance box, as roomy as the best but with an entrance four times as wide; box 3, the best box, could not be found before period 2. Every resting scout could act every period, and every scout heard the dancers' reports. The swarm chose box 4 in period 2, the big-entrance box."></canvas>
+<div class="strip"><output id="replay-time"></output>
+<button type="button" id="replay-toggle" aria-pressed="true">Pause</button></div>
+<script>
+const D={"best":3,"trap":4,"chosen":4,"periods":2,"quorum":25,"boxes":[{"n":1,"bearing":0.0,"litres":15,"entrance":15,"colour":"#6c665a","role":""},{"n":2,"bearing":72.0,"litres":15,"entrance":15,"colour":"#6c665a","role":""},{"n":3,"bearing":144.0,"litres":40,"entrance":15,"colour":"#24609c","role":"the best box"},{"n":4,"bearing":216.0,"litres":40,"entrance":60,"colour":"#cf5f12","role":"big entrance"},{"n":5,"bearing":288.0,"litres":15,"entrance":15,"colour":"#6c665a","role":""}],"frames":["000000000000004d000000000000004000000020a000000000000000400000000000000400005000e000000000000000500000000000200020002d0000000002000050040000000a00000000000020000000b000020000000e0000000000000000050000","04044dd04dd44d440d4044444dd044444d440db41d4d4ddd4d4404d44ddd40dd440d444d44d45444e44d0d4444d444d4e00dd444d44d244420d0b44d4444d4d2d44d54444d44444144d4ddd44d40204444442d404bdd44d4de40dd444d40d4440445d404"],"dancers":[[2,8,0,7,6],[2,8,0,162,6]],"at_sites":[[2,1,0,2,2],[0,3,0,55,3]],"marks":{"2":{"counts":[2,8,0,7,6],"example":{"4":"\u201cWooden box, 250 m away, 40 L cavity, dry and empty, but the 60 cm\u00b2 entrance is large and hard to defend, and the open-sided roof gives little winter insulation.\u201d","2":"\u201c\u2026a 15 cm\u00b2 east-facing entrance, but only a 15-litre cavity, which is small, and it holds no honey stores.\u201d","1":"\u201c\u2026a 15 cm\u00b2 entrance; it is covered but open-sided, so it is only marginal for winter.\u201d","5":"\u201cSite 5: wooden box 250 m away, 15 L cavity, 15 cm\u00b2 east-facing entrance, dry and empty, under an open-sided roof. Volume is small and the open roof gives little insulation, so it is only a modest candidate.\u201d"}}},"awake":[200,177],"hidden_until":{"3":2},"quotes":{"1":"Nobody followed a dance: 200 searched, 0 rested.","2":"155 followed box 4. One said: \u201cSite 4 is the only option with a 40 L cavity, the most room of any site, and it has the strongest dance support. I want to inspect it myself before weighing in, since every site has problems and none has honey stores.\u201d"},"panel_note":"one dancer's report for each box, read at the start of this period","panel_note_short":"dancers' reports, read at the start of the period"};
+const INK="#201c16",BODY="#352f24",MUTE="#584d39",LINE="rgba(32,28,22,.30)",LINE2="rgba(32,28,22,.48)",PANEL="#f0efe8",INNER="#dedcd1",REST="rgba(88,77,57,.38)";
+const MONO="'Courier Prime','Courier New',monospace",SERIF="'Newsreader',Georgia,serif";
+const N=D.frames[0].length,P=D.periods,STEP=1500,MOVE=0.6,LIFT=2600,HOLD=2600;
+const YMAX=Math.max(50,Math.ceil(Math.max(...D.dancers.flat())/50)*50),TICK=P<=12?1:P<=30?5:10;
+const canvas=document.getElementById("replay"),ctx=canvas.getContext("2d");
+const out=document.getElementById("replay-time"),btn=document.getElementById("replay-toggle");
+const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Fixed per-scout jitter so every scout keeps her own spot in the cluster, on the cluster's edge and at a box.
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+const J=[...Array(N)].map(()=>({a:rnd()*Math.PI*2,r:Math.sqrt(rnd()),e:rnd()*Math.PI*2,b:rnd()*Math.PI*2,br:0.45+0.55*Math.sqrt(rnd()),w:rnd()*Math.PI*2}));
+let L={};
+function layout(){
+  const r=window.devicePixelRatio||1,w=canvas.clientWidth,h=canvas.clientHeight;
+  canvas.width=Math.round(w*r);canvas.height=Math.round(h*r);ctx.setTransform(r,0,0,r,0,0);
+  // Side by side only where there is room for the map's labels; the story page's 640 px column stacks.
+  const wide=w>=900;
+  const top=34,pad=12;
+  let map,chart,board;
+  if(wide){
+    const mw=Math.min(w*0.56,h-top-pad);
+    map={x:pad,y:top,w:mw,h:h-top-pad};
+    const rx=pad*2+mw,rw=w-rx-pad;
+    chart={x:rx,y:top+6,w:rw,h:(h-top-pad)*0.54};
+    board={x:rx,y:chart.y+chart.h+14,w:rw,h:h-(chart.y+chart.h+14)-pad};
+  }else{
+    const mh=Math.min(w*0.9,h*0.46);
+    map={x:pad,y:top,w:w-2*pad,h:mh};
+    chart={x:pad,y:top+mh+8,w:w-2*pad,h:(h-top-mh-pad)*0.42};
+    board={x:pad,y:chart.y+chart.h+10,w:w-2*pad,h:h-(chart.y+chart.h+10)-pad};
+  }
+  // On a phone the legend sits under the map, so the drawing is lifted to leave room for two-line labels.
+  const cx=map.x+map.w/2,cy=map.y+map.h/2-(wide?0:14),R=Math.min(map.w,map.h)*(wide?0.36:0.31);
+  const boxes=D.boxes.map(b=>{const t=b.bearing*Math.PI/180;return {...b,x:cx+R*Math.sin(t),y:cy-R*Math.cos(t)};});
+  L={w,h,wide,map,chart,board,cx,cy,R,boxes,cl:{rx:Math.max(18,R*0.24),ry:Math.max(24,R*0.32)},s:Math.max(0.8,Math.min(1.25,R/150))};
+}
+function spot(i,code,t){
+  const j=J[i],cl=L.cl;
+  if(code==="0"){return [L.cx+Math.cos(j.a)*cl.rx*0.8*j.r,L.cy+8+Math.sin(j.a)*cl.ry*0.8*j.r];}
+  if(code>="1"&&code<="5"){const k=+code-1,b=L.boxes[k],toward=Math.atan2(b.y-L.cy,b.x-L.cx);
+    const a=toward+(j.e-Math.PI)*0.55,wig=reduce?0:Math.sin(t*0.018+j.w)*2.2;
+    return [L.cx+Math.cos(a)*(cl.rx+3)+Math.cos(a+Math.PI/2)*wig,L.cy+8+Math.sin(a)*(cl.ry+3)];}
+  const k="abcde".indexOf(code),b=L.boxes[k],rr=20*L.s*j.br;
+  return [b.x+Math.cos(j.b)*rr,b.y+Math.sin(j.b)*rr*0.8];
+}
+function colour(code){if(code==="0")return REST;const k=code>="1"&&code<="5"?+code-1:"abcde".indexOf(code);return D.boxes[k].colour;}
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+function drawMap(f,g,t,lift){
+  const m=L.map;
+  ctx.fillStyle=INNER;ctx.strokeStyle=LINE2;ctx.lineWidth=1;roundRect(m.x,m.y,m.w,m.h,4);ctx.fill();ctx.stroke();
+  ctx.font=`12px ${MONO}`;ctx.fillStyle=MUTE;ctx.textAlign="left";ctx.fillText("250 m to every box",m.x+10,m.y+m.h-10);
+  {const full=`bar: scouts at the box · line: quorum of ${D.quorum}`,short=`bar: at the box · line: quorum ${D.quorum}`;
+   ctx.fillText(ctx.measureText(full).width<=m.w-20?full:short,m.x+10,m.y+m.h-26);}
+  for(const b of L.boxes){ctx.strokeStyle="rgba(32,28,22,.14)";ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(L.cx,L.cy);ctx.lineTo(b.x,b.y);ctx.stroke();ctx.setLineDash([]);}
+  // the swarm: a cluster hanging from a branch
+  ctx.strokeStyle="#5d3a1a";ctx.lineWidth=3;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(L.cx-L.cl.rx*1.25,L.cy+8-L.cl.ry-5);ctx.lineTo(L.cx+L.cl.rx*1.25,L.cy+8-L.cl.ry-7);ctx.stroke();ctx.lineCap="butt";
+  ctx.fillStyle="rgba(120,96,52,.22)";ctx.beginPath();ctx.ellipse(L.cx,L.cy+8,L.cl.rx,L.cl.ry,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=MUTE;ctx.font=`12px ${MONO}`;ctx.textAlign="center";ctx.fillText("the swarm",L.cx,L.cy+8+L.cl.ry+16);
+  const at=D.at_sites[Math.min(g,P-1)],atPrev=g>0?D.at_sites[g-1]:[0,0,0,0,0],mix=Math.min(1,t/(STEP*MOVE));
+  L.boxes.forEach((b,k)=>{
+    const big=b.litres>=40,s=L.s,bw=18*s,bh=16*s;
+    const hidden=D.hidden_until&&D.hidden_until[String(b.n)]>g+1&&lift===0;
+    if(hidden){ctx.globalAlpha=0.35;ctx.setLineDash([3,3]);}
+    ctx.fillStyle=PANEL;ctx.strokeStyle=b.colour;ctx.lineWidth=big?2.5:1.5;roundRect(b.x-bw/2,b.y-bh/2,bw,bh,2);ctx.fill();ctx.stroke();
+    const door=b.entrance&&b.entrance>15?3:1;
+    ctx.fillStyle=b.colour;ctx.fillRect(b.x-3*s*door,b.y+bh/2-4*s,6*s*door,2.5*s);
+    ctx.setLineDash([]);
+    // The name on the first line, the box's role under it; a box above the swarm has both lines above it.
+    const below=b.y>L.cy-4,wideDoor=b.entrance&&b.entrance>15;
+    const name=`Box ${b.n} · ${b.litres} L`+(wideDoor&&L.wide?` · ${b.entrance} cm² door`:"");
+    const role=hidden?(b.role?"best, not found yet":"not found yet"):(b.role||"");
+    const y1=below?b.y+bh/2+30*s:b.y-bh/2-30*s-(role?14:0);
+    ctx.textAlign="center";ctx.fillStyle=INK;ctx.font=`${big?700:400} ${L.wide?12.5:11.5}px ${MONO}`;ctx.fillText(name,b.x,y1);
+    if(role){ctx.font=`${hidden?400:700} 11px ${MONO}`;ctx.fillStyle=b.colour;ctx.fillText(role,b.x,y1+14);}
+    ctx.globalAlpha=1;
+    // quorum gauge
+    const gx=b.x+bw/2+30*s,gh=44*s,gy=b.y-gh/2,max=40,n=Math.round(atPrev[k]+(at[k]-atPrev[k])*ease(mix));
+    ctx.fillStyle="rgba(240,239,232,.85)";ctx.strokeStyle=LINE2;ctx.lineWidth=1;ctx.fillRect(gx,gy,7*s,gh);ctx.strokeRect(gx,gy,7*s,gh);
+    const fh=gh*Math.min(n,max)/max;ctx.fillStyle=b.colour;ctx.fillRect(gx,gy+gh-fh,7*s,fh);
+    const qy=gy+gh-gh*D.quorum/max;ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(gx-3,qy);ctx.lineTo(gx+7*s+3,qy);ctx.stroke();
+    ctx.fillStyle=INK;ctx.font=`11px ${MONO}`;ctx.textAlign="left";ctx.fillText(String(n),gx+7*s+4,gy+gh);
+  });
+  // scouts
+  const cur=D.frames[Math.min(g,P-1)],prev=g>0?D.frames[g-1]:"0".repeat(N);
+  const target=L.boxes[D.chosen-1];
+  for(let i=0;i<N;i++){
+    let [x0,y0]=spot(i,prev[i],t),[x1,y1]=spot(i,cur[i],t);
+    let x=x0+(x1-x0)*ease(mix),y=y0+(y1-y0)*ease(mix);
+    let c=colour(mix<0.5?prev[i]:cur[i]);
+    if(lift>0){const q=ease(Math.min(1,lift*(0.7+0.6*J[i].r)));const tx=target.x+Math.cos(J[i].b)*26*L.s*J[i].br,ty=target.y+Math.sin(J[i].b)*20*L.s*J[i].br;
+      x=x+(tx-x)*q;y=y+(ty-y)*q;if(q>0.5)c=target.colour;}
+    ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,cur[i]==="0"&&lift===0?1.6:2.1,0,Math.PI*2);ctx.fill();
+  }
+}
+function drawChart(g,t){
+  const c=L.chart,x0=c.x+36,x1=c.x+c.w-58,y0=c.y+22,y1=c.y+c.h-22,ymax=YMAX;
+  ctx.fillStyle=INK;ctx.font=`600 15px ${SERIF}`;ctx.textAlign="left";ctx.fillText("Scouts dancing for each box",c.x,c.y+8);
+  ctx.strokeStyle=LINE;ctx.lineWidth=1;ctx.font=`11px ${MONO}`;ctx.fillStyle=MUTE;
+  for(const v of [0,ymax/2,ymax]){const y=y1-(y1-y0)*v/ymax;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.textAlign="right";ctx.fillText(String(v),x0-6,y+4);}
+  const X=p=>x0+(x1-x0)*p/P,Y=v=>y1-(y1-y0)*v/ymax;
+  ctx.textAlign="center";for(let p=0;p<=P;p+=TICK)ctx.fillText(String(p),X(p),y1+14);
+  ctx.fillText("period",(x0+x1)/2,y1+27);
+  const upto=Math.min(P,g+Math.min(1,t/(STEP*MOVE)));
+  D.boxes.forEach((b,k)=>{
+    ctx.strokeStyle=b.colour;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(0),Y(0));
+    for(let p=1;p<=Math.floor(upto);p++)ctx.lineTo(X(p),Y(D.dancers[p-1][k]));
+    const fp=Math.floor(upto),fr=upto-fp;
+    if(fr>0&&fp<P){const a=fp>0?D.dancers[fp-1][k]:0,bb=D.dancers[fp][k];ctx.lineTo(X(fp+fr),Y(a+(bb-a)*fr));}
+    ctx.stroke();
+  });
+  // end labels, nudged apart
+  const ends=D.boxes.map((b,k)=>({k,y:Y(upto>=1?D.dancers[Math.max(0,Math.floor(upto)-1)][k]:0)})).sort((a,b)=>a.y-b.y);
+  for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<12)ends[i].y=ends[i-1].y+12;
+  {const over=ends[ends.length-1].y-y1;if(over>0)for(const e of ends)e.y-=over;}
+  ctx.font=`11px ${MONO}`;ctx.textAlign="left";
+  for(const e of ends){ctx.fillStyle=D.boxes[e.k].colour;ctx.fillText(`Box ${D.boxes[e.k].n}`,x1+6,e.y+4);}
+}
+function drawBoard(g){
+  const b=L.board;if(b.h<70)return;
+  ctx.fillStyle=PANEL;ctx.strokeStyle=LINE2;ctx.lineWidth=1;roundRect(b.x,b.y,b.w,b.h,4);ctx.fill();ctx.stroke();
+  ctx.fillStyle=INK;ctx.font=`600 15px ${SERIF}`;ctx.textAlign="left";ctx.fillText("On the Marcus board",b.x+12,b.y+21);
+  ctx.fillStyle=MUTE;ctx.font=`11.5px ${MONO}`;ctx.fillText(fit(L.wide?(D.panel_note||"the dances the scouts read at the start of this period"):(D.panel_note_short||"the dances read at the start of this period"),b.w-24),b.x+12,b.y+37);
+  const marks=D.marks[String(g+1)];const row=Math.min(30,(b.h-58)/5);
+  D.boxes.forEach((bx,k)=>{
+    const y=b.y+52+row*k+row*0.6,cnt=marks?marks.counts[k]:0;
+    ctx.fillStyle=bx.colour;ctx.fillRect(b.x+12,y-8,9,9);
+    ctx.fillStyle=INK;ctx.font=`700 12px ${MONO}`;ctx.fillText(`site.${bx.n}`,b.x+27,y);
+    ctx.font=`12px ${MONO}`;ctx.fillText(`${cnt} scout${cnt===1?"":"s"}`,b.x+82,y);
+    if(L.wide&&marks&&marks.example[String(bx.n)]){
+      const ex=marks.example[String(bx.n)].replace(/period \d+: dancing for site \d+, /,"").replace(" periods of dance left"," periods of dance left");ctx.fillStyle=MUTE;
+      ctx.fillText(fit(ex,b.w-(b.x+165-b.x)-12),b.x+165,y);}
+  });
+  if(!marks&&b.y+52+row*5+8<=b.y+b.h-6){ctx.fillStyle=MUTE;ctx.font=`12px ${MONO}`;ctx.fillText("No scout is dancing yet.",b.x+12,b.y+52+row*5+8);}
+  const q=D.quotes&&D.quotes[String(g+1)];
+  if(q){const top=b.y+52+row*5+(marks?8:26),room=b.y+b.h-top-6,lh=15,max=Math.floor(room/lh);
+    if(max>=1){ctx.fillStyle=INK;ctx.font=`600 12px ${MONO}`;ctx.fillText("This period:",b.x+12,top+12);
+      ctx.font=`12px ${MONO}`;ctx.fillStyle=BODY;
+      wrap(q,b.w-24,Math.max(1,max-1)).forEach((line,i)=>ctx.fillText(line,b.x+12,top+12+lh*(i+1)));}}
+}
+function wrap(s,w,lines){const words=s.split(" "),out=[];let cur="";
+  for(const word of words){const t=cur?cur+" "+word:word;if(ctx.measureText(t).width<=w)cur=t;else{out.push(cur);cur=word;}}
+  if(cur)out.push(cur);if(out.length>lines){out.length=lines;out[lines-1]=fit(out[lines-1]+" …",w);}return out;}
+function fit(s,w){if(ctx.measureText(s).width<=w)return s;while(s.length>3&&ctx.measureText(s+"…").width>w)s=s.slice(0,-1);return s+"…";}
+function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+let start=null,playing=true,pausedAt=0;
+function frame(now){
+  if(start===null)start=now;
+  const el=playing?now-start:pausedAt,total=P*STEP+LIFT+HOLD,tt=el%total;
+  const g=Math.min(P-1,Math.floor(tt/STEP)),t=tt<P*STEP?tt-g*STEP:STEP,lift=tt<P*STEP?0:Math.min(1,(tt-P*STEP)/LIFT);
+  ctx.fillStyle="#e6e4db";ctx.fillRect(0,0,L.w,L.h);
+  drawMap(g,g,t,lift);drawChart(g,t);drawBoard(g);
+  const best=D.chosen===D.best,trap=D.trap!==undefined&&D.chosen===D.trap;
+  const whereTo=best?(D.trap!==undefined?" for the best box.":" for the 40-litre box."):trap?", for the big-entrance box.":", for a 15-litre box.";
+  out.value=lift>0?(L.wide?`Quorum at box ${D.chosen}: ${D.at_sites[P-1][D.chosen-1]} scouts there. The swarm lifts off${whereTo}`:`Quorum at box ${D.chosen}: lift-off`):`Period ${g+1} of ${P}`+(D.awake&&D.awake[g]!==undefined?` · ${D.awake[g]} scouts awake`:"");
+  if(lift>0.35){const msg=best?"The swarm chose the best box":trap?"The swarm chose the big-entrance box":"The swarm chose a 15-litre box";
+    ctx.font=`600 16px ${SERIF}`;ctx.textAlign="center";const tw=ctx.measureText(msg).width;
+    ctx.globalAlpha=Math.min(1,(lift-0.35)/0.3);ctx.fillStyle=PANEL;ctx.strokeStyle=best?"#3f5225":"#9c2b25";ctx.lineWidth=1.5;
+    roundRect(L.cx-tw/2-12,L.cy-6-15,tw+24,30,3);ctx.fill();ctx.stroke();
+    ctx.fillStyle=best?"#3f5225":"#9c2b25";ctx.fillText(msg,L.cx,L.cy-6+5);ctx.globalAlpha=1;}
+  requestAnimationFrame(frame);
+}
+btn.addEventListener("click",()=>{const now=performance.now();
+  if(playing){pausedAt=now-start;playing=false;btn.textContent="Play";btn.setAttribute("aria-pressed","false");}
+  else{start=now-pausedAt;playing=true;btn.textContent="Pause";btn.setAttribute("aria-pressed","true");}});
+window.addEventListener("resize",layout);layout();
+if(reduce){playing=false;pausedAt=P*STEP-1;btn.textContent="Play";btn.setAttribute("aria-pressed","false");}
+document.fonts&&document.fonts.ready.then(layout);
+requestAnimationFrame(frame);
+</script>

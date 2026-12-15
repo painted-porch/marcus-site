@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://marcus-ai.dev/the-house-hunt/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="On the Record">
+<meta property="og:url" content="https://marcus-ai.dev/the-house-hunt/">
+<meta property="og:title" content="Can agentic honeybees choose the best home without a leader?">
+<meta property="og:description" content="Two hundred AI agents chose a home the way a honeybee swarm does, coordinating only through a shared board. With every box findable from the start, they chose the best one in all ten swarms. When a worse box could be found one round earlier, they moved into it in all ten, though they rated it lower. Every run is on the record.">
+<meta property="og:image" content="https://marcus-ai.dev/the-house-hunt/share-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="The House Hunt. Can agentic honeybees choose the best home without a leader?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The House Hunt">
+<meta name="twitter:description" content="Can agentic honeybees choose the best home without a leader? Two hundred AI agents tried, through a shared board.">
+<meta name="twitter:image" content="https://marcus-ai.dev/the-house-hunt/share-card.png">
+<title>The House Hunt</title>
+<meta name="description" content="Two hundred AI agents choose a home the way a honeybee swarm does, coordinating only through a shared board. They can tell a good home from a worse one, and still settle for whatever is found first unless fewer of them act at once.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="otr.css">
+<style>
+
+  html,body{height:100%;overflow-x:hidden;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);}
+  #scroller{height:100%;overflow-y:auto;scroll-behavior:smooth;}
+  section.panel{min-height:100svh;display:flex;align-items:center;position:relative;
+    justify-content:center;padding:64px 20px 48px;box-sizing:border-box;}
+  section.panel + section.panel::before{content:"";position:absolute;top:0;left:24px;right:24px;
+    height:1px;background:var(--line);}
+  .inner{width:100%;max-width:640px;display:flex;flex-direction:column;gap:22px;}
+  .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--red);}
+  h1,h2{margin:0;font-weight:600;line-height:1.05;text-wrap:balance;letter-spacing:-.01em;}
+  h1{font-size:clamp(38px,8.5vw,66px);}
+  h2{font-size:clamp(28px,6.5vw,44px);}
+  p{margin:0;font-size:18px;line-height:1.62;color:var(--body);max-width:62ch;}
+  p.lead{font-size:clamp(18px,2.6vw,20px);line-height:1.58;max-width:60ch;}
+  p.standfirst{font-size:18px;line-height:1.55;color:var(--ink);max-width:60ch;font-weight:500;}
+  p.byline{font-size:14px;line-height:1.5;color:var(--mute);max-width:62ch;}
+  p.foot{font-size:15px;line-height:1.62;color:var(--mute);max-width:62ch;}
+  b,strong{color:var(--ink);font-weight:600;}
+
+  .rules{display:flex;flex-direction:column;gap:12px;}
+  .rule{display:flex;gap:14px;align-items:baseline;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px 18px;}
+  .rule b{font-size:16.5px;} .rule small{display:block;font-size:14.5px;color:var(--mute);margin-top:4px;line-height:1.62;}
+  .rule .n{font-family:var(--mono);color:var(--violet);font-size:14px;font-weight:700;}
+
+  .vs{display:flex;gap:16px;align-items:stretch;flex-wrap:wrap;}
+  .vs .side{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:18px;display:flex;flex-direction:column;gap:6px;}
+  .vs .side.l{border-top:3px solid var(--green);} .vs .side.r{border-top:3px solid var(--red);}
+  .vs .n{font-family:var(--mono);font-weight:700;font-size:clamp(44px,9vw,64px);font-variant-numeric:tabular-nums;line-height:1;}
+  .vs .l .n{color:var(--green);} .vs .r .n{color:var(--red);}
+  .vs .tag{font-family:var(--mono);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);}
+  .vs .lbl{font-size:14.5px;color:var(--mute);line-height:1.45;}
+
+  figure{margin:0;display:flex;flex-direction:column;gap:10px;}
+  figcaption{font-size:14.5px;color:var(--mute);line-height:1.5;}
+
+  /* a replay slot: a well as wide as the column, as tall as the run's frame */
+  .anim{position:relative;width:100%;background:var(--inner);border:1px solid var(--line2);
+    border-radius:4px;overflow:hidden;}
+  .anim iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:transparent;}
+  .anim .fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+    padding:18px 22px;box-sizing:border-box;text-align:center;font-size:15.5px;line-height:1.5;color:var(--mute);}
+  .anim.missing iframe{display:none;}
+  .anim.missing .fallback{display:flex;}
+
+  /* score bars: one scale for the whole page, a range and its median, every value written out */
+  .bars{display:flex;flex-direction:column;gap:7px;}
+  .bars .gh{font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);
+    border-bottom:1px dotted rgba(32,28,22,.34);padding-bottom:5px;margin-top:10px;}
+  .bars .gh:first-child{margin-top:0;}
+  .brow{display:grid;grid-template-columns:132px 1fr 104px;gap:10px;align-items:center;}
+  .brow .who{font-family:var(--mono);font-size:13.5px;color:var(--ink);line-height:1.2;}
+  .brow .track{height:16px;background:var(--inner);border-radius:2px;position:relative;}
+  .brow .bar{position:absolute;top:0;bottom:0;border-radius:2px;min-width:4px;}
+  .brow .bar.read{background:var(--green);} .brow .bar.shuf{background:var(--amber);} .brow .bar.hid{background:var(--dim);}
+  .brow .mid{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);}
+  .brow .ref{position:absolute;top:0;bottom:0;width:1px;background:rgba(32,28,22,.34);}
+  .brow .val{font-family:var(--mono);font-size:13.5px;font-variant-numeric:tabular-nums;text-align:right;color:var(--ink);white-space:nowrap;}
+  .axis{display:grid;grid-template-columns:132px 1fr 104px;gap:10px;}
+  .axis .scale{position:relative;height:34px;font-family:var(--mono);font-size:11.5px;line-height:1.25;color:var(--mute);}
+  .axis .scale span{position:absolute;top:4px;white-space:nowrap;}
+  .axis .scale span::before{content:"";position:absolute;left:0;top:-4px;height:5px;width:1px;background:rgba(32,28,22,.5);}
+  .axis .scale span i{font-style:normal;display:block;padding-left:5px;}
+
+  /* small multiples: one strip a run */
+  .strips{display:flex;flex-direction:column;gap:6px;}
+  .strips .gh{font-family:var(--mono);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);
+    border-bottom:1px dotted rgba(32,28,22,.34);padding-bottom:5px;margin-top:12px;}
+  .strips .gh:first-child{margin-top:0;}
+  .strip{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:end;}
+  .strip .who{font-family:var(--mono);font-size:12.5px;color:var(--ink);line-height:1.25;padding-bottom:3px;}
+  .strip .who b{display:block;font-size:15px;}
+  .strip svg{display:block;width:100%;height:auto;}
+
+  p.correction-line{border-left:2px solid var(--red);padding-left:10px;}
+  .problem .ledg-sub + .ledg-stat{margin-top:24px;}
+  .problem .ledg-stat + .ledg-sub{margin-top:10px;}
+
+  .typed{background:var(--inner);border:1px solid var(--line);border-radius:4px;padding:14px 16px;
+    font-family:var(--mono);font-size:13.5px;line-height:1.6;color:var(--body);overflow-wrap:anywhere;}
+  .typed p{font:inherit;color:inherit;max-width:none;margin:0 0 .8em;} .typed p:last-child{margin-bottom:0;}
+
+  blockquote.say{margin:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:22px 0 24px;}
+  blockquote.say p{font-family:var(--sans);font-style:italic;font-weight:500;color:var(--ink);
+    font-size:clamp(26px,5.6vw,38px);line-height:1.18;letter-spacing:-.005em;max-width:24ch;text-wrap:balance;}
+  blockquote.say footer{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:14px;}
+
+  .links{display:flex;flex-wrap:wrap;gap:10px;}
+  .plink{font-family:var(--mono);font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line2);border-radius:3px;padding:7px 13px;}
+  .plink:hover{border-color:var(--ink);background:var(--panel);}
+  .plink.go{background:var(--ink);color:var(--bg);border-color:var(--ink);}
+  .cta{background:var(--panel2);border:1px solid var(--line2);border-radius:6px;padding:20px 22px;}
+  .dots{position:fixed;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:5;}
+  .dots a{width:8px;height:8px;border-radius:50%;background:var(--line2);display:block;}
+  .dots a.on{background:var(--ink);}
+  .dots a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+  @media (max-width:640px){ .leaders .row{flex-direction:column;align-items:flex-start;gap:2px;} .leaders .row .v{white-space:normal;} }
+  @media (max-width:560px){ .dots{display:none;} #otr-bar .otr-label{display:none;} h1{font-size:clamp(32px,8vw,66px);}
+    #otr-bar .brand{letter-spacing:.06em;white-space:nowrap;}
+    .brow,.axis{grid-template-columns:92px 1fr 88px;gap:8px;} .brow .who,.brow .val{font-size:12.5px;}
+    .axis .scale{font-size:10.5px;} .strip{grid-template-columns:70px 1fr;gap:8px;} .strip .who{font-size:11.5px;} .strip .who b{font-size:13.5px;} }
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important;} #scroller{scroll-behavior:auto;} }
+
+
+  .leaders .nw,.trow .nw{white-space:nowrap;}
+  .ledg-stat + .ledg-stat{margin-top:26px;}
+  .vs .n{white-space:nowrap;font-size:clamp(36px,6.4vw,52px);}
+  .vs.even .r{border-top-color:var(--green);} .vs.even .r .n{color:var(--green);}
+  blockquote.say.long p{font-size:clamp(21px,3.6vw,27px);line-height:1.32;max-width:none;}
+  .leaders .row > span:first-child{flex:1 1 auto;margin-right:14px;} .leaders .row .v{text-align:right;flex:none;}
+  .leaders .v.no{color:#cf5f12;}
+  .cmp{display:flex;flex-direction:column;margin:6px 0 4px;border-top:1.5px solid var(--ink);}
+  .cmp-row{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;padding:11px 0;border-bottom:1px solid rgba(32,28,22,.18);align-items:baseline;}
+  .cmp-row.head{font-family:var(--mono);font-size:12.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;padding:8px 0;}
+  .cmp-row span{display:flex;flex-direction:column;gap:2px;}
+  .cmp-row b{font-size:clamp(24px,4vw,30px);font-weight:600;line-height:1.1;} .cmp-row b.warn{color:#cf5f12;}
+  .cmp-row small{font-family:var(--mono);font-size:12.5px;color:var(--mute);line-height:1.35;}
+  .draft{font-family:var(--mono);font-size:14px;line-height:1.45;color:var(--red);border:1.5px dashed var(--red);padding:10px 12px;margin:0 0 18px;background:var(--panel);}
+  .credit{font-family:var(--mono);font-size:12.5px;color:var(--mute);line-height:1.5;margin-top:6px;}
+  .anim.bee{aspect-ratio:640/1000;}
+  @media (max-width:560px){ .anim.bee{aspect-ratio:auto;height:840px;} }
+  .tally{display:flex;flex-direction:column;gap:10px;margin:4px 0;}
+  .trow{display:grid;grid-template-columns:150px auto 1fr;gap:12px;align-items:center;}
+  .trow .who{font-family:var(--mono);font-size:13.5px;color:var(--ink);line-height:1.2;}
+  .trow .cells{display:flex;gap:4px;flex-wrap:wrap;max-width:218px;}
+  .trow .note{font-family:var(--mono);font-size:12.5px;color:var(--mute);}
+  .tally i,.tkey i{display:inline-block;width:18px;height:18px;border-radius:3px;box-sizing:border-box;}
+  .tally i.best,.tkey i.best{background:#24609c;}
+  .tally i.trap,.tkey i.trap{background:#cf5f12;}
+  .tally i.small{background:#6c665a;}
+  .tally i.none,.tkey i.none{border:1.5px solid rgba(32,28,22,.45);background:transparent;}
+  .tkey{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--mono);font-size:12.5px;color:var(--mute);margin-top:4px;}
+  .tkey i{width:12px;height:12px;vertical-align:-1px;margin-right:6px;}
+  @media (max-width:640px){
+    .trow{grid-template-columns:1fr;row-gap:4px;}
+    .cmp-row{grid-template-columns:1fr 1fr;} .cmp-row > span:first-child{grid-column:1 / -1;} .cmp-row.head > span:first-child{display:none;}
+    .leaders .row{flex-direction:column;align-items:flex-start;gap:2px;} .leaders .row .v{text-align:left;} }
+
+</style>
+</head>
+<body>
+<div id="otr-bar">
+  <span class="brand">THE HOUSE HUNT</span>
+  <span style="display:flex;gap:8px;align-items:center;">
+    <span class="otr-label">Put it on the record →</span>
+    <a class="github-button" href="https://github.com/painted-porch/marcus" data-icon="octicon-star" data-show-count="true" data-size="large" data-color-scheme="no-preference: light; light: light; dark: light;" target="_blank" rel="noopener" aria-label="Star painted-porch/marcus on GitHub">Star</a>
+  </span>
+</div>
+<div class="otr-frame" aria-hidden="true"></div>
+<nav class="dots" id="dots" aria-label="Sections"></nav>
+<div id="scroller">
+
+<section class="panel" id="p0"><div class="inner">
+  <div class="mh-block">
+    <div class="mh"><span class="mh-brand">The House Hunt</span><span class="mh-file">File № 7 · Dec 2026</span></div>
+    <div class="rule-strong" style="margin-top:9px"></div><div class="rule-hair"></div>
+  </div>
+  
+  <span class="eyebrow">An experiment, with every run on the record</span>
+  <h1>Can agentic honeybees choose <span class="grad">the best home without a leader?</span></h1>
+  <p class="standfirst">Marcus is open-source software for running AI agents as a team. The agents never message each other. They share one board, take their work from it, and write down what they did. This page tests that idea against one of the best-studied group decisions in nature: a honeybee swarm choosing a new home.</p>
+  <p class="byline">By Lawrence Gray, PhD, Gray Labs, who built Marcus. The nest-box experiment and the model of a scout bee come from published work on honeybee swarms by Thomas Seeley of Cornell University and colleagues. Its authors took no part in this work, and nothing here implies their endorsement. Every run on this page left a record, and <a href="record.html">the record page</a> lists each one with what it cost.</p>
+  <div class="problem">
+    <span class="ledg-tag">Two hundred AI agents · five empty boxes · no leader</span>
+    <div class="ledg-sub"><b>Picture a swarm of honeybees hanging from a branch with nowhere to live.</b> Scouts fly out, look over hollow spaces, and come back to dance for the ones they like. Nobody is in charge, and the swarm almost always moves into the best home on offer. I gave two hundred AI agents the same job, coordinating only through a shared board. Each agent is one copy of an AI model making its own choices. One box was as roomy as the best, but its entrance was four times as wide, and real bees reject it. The question is whether a swarm keeps looking when a good-enough home turns up first.</div>
+    <div class="ledg-stat"><span class="ledg-num green">10 of 10</span><span class="ledg-cap">swarms chose the best box when every box could be found from the first round. Each one decided in the second round.</span></div>
+    <div class="ledg-stat"><span class="ledg-num red">10 of 10</span><span class="ledg-cap">swarms moved into the big-entrance box when it could be found one round before the best box. Same agents, same instructions, same draws of chance.</span></div>
+    <div class="ledg-sub">The agents could tell the two boxes apart. They settled for the first good-enough home before anyone had looked further. Then I let only one agent in ten, drawn at random, act in each round. Those swarms chose the big-entrance box once in twenty. They found the best box eight times, and eleven had still not decided when their time ran out.</div>
+  </div>
+</div></section>
+
+<section class="panel" id="p1"><div class="inner">
+  <span class="eyebrow">The real experiment</span>
+  <h2>Five boxes on an island, and a swarm with no leader</h2>
+  <p>In the late 1990s Thomas Seeley and Susannah Buhrman set up nest boxes on Appledore Island, off the coast of Maine, where there are almost no natural hollows for bees to live in. Five boxes stood 250 metres from a swarm, each in a different direction. One held 40 litres with a small entrance, the kind of home bees prefer. The other four held 15 litres. In four of five trials the swarm chose the 40-litre box.</p>
+  <p>Nobody picks it. A scout that finds a promising site comes back and dances on the swarm, and the better she judges the site, the longer she dances. Other scouts follow the dances out, inspect the site for themselves, and dance in turn if they like it. When about 20 to 30 scouts are at one site at the same time, the whole swarm lifts off and flies there. The same study found that a 40-litre box with an entrance four times as large was, in the authors' words, "a low-quality, probably even unacceptable, nest site". Scouts stopped visiting it.</p>
+  <p>In 2009 Christian List, Christian Elsholtz and Seeley wrote the scout down as a model. Each scout judges a site for herself, and where she looks depends on the others' dances. They showed that the swarm chooses well only while both hold: if scouts stop checking for themselves, the swarm can commit to whatever is advertised first.</p>
+  <p class="credit">The island study is T. D. Seeley and S. C. Buhrman, "Nest-site selection in honey bees: how well do swarms implement the 'best-of-N' decision rule?", <i>Behavioral Ecology and Sociobiology</i> 49 (2001). The quorum is from T. D. Seeley and P. K. Visscher, <i>Behavioral Ecology and Sociobiology</i> 54 (2003). The model is C. List, C. Elsholtz and T. D. Seeley, "Independence and interdependence in collective decision making", <i>Philosophical Transactions of the Royal Society B</i> 364 (2009).</p>
+</div></section>
+
+<section class="panel" id="p2"><div class="inner">
+  <span class="eyebrow">The setup</span>
+  <h2>The same island, on a Marcus board</h2>
+  <p>I rebuilt the island as a simulation: a swarm of 200 scouts and the five boxes, 250 metres out. Time passes in rounds, which the model calls periods. In each period a scout who is not dancing can rest, search on her own (most searches find nothing), or follow a dance to a site and inspect it. A scout who inspects a site chooses how many periods to dance for it, from none to 15. The swarm moves when 25 scouts are at one box at the same time.</p>
+  <div class="rules">
+    <div class="rule"><span class="n">1</span><span><b>Every dance is a mark on a Marcus board.</b>
+      <small>It says which site, which scout, how much dancing she has left and, in her own words, what she found there.</small></span></div>
+    <div class="rule"><span class="n">2</span><span><b>A scout reads the board for herself.</b>
+      <small>She sees how many scouts dance for each site, how much dancing they have left between them, and every dancer's one-line report.</small></span></div>
+    <div class="rule"><span class="n">3</span><span><b>A scout dances only for a site she inspected herself.</b>
+      <small>As a bee can dance only for a place she has been.</small></span></div>
+    <div class="rule"><span class="n">4</span><span><b>No scout can message another.</b>
+      <small>All any scout knows about the others is on the board.</small></span></div>
+  </div>
+  <p><b>The big-entrance box.</b> In the counted runs one of the four small boxes is replaced by a 40-litre box with the wide entrance from the study. It is as roomy as the best box and worse in the way bees care about. A scout who inspects a box is told only its measurements. Nobody tells her which ones are good. To test whether a swarm keeps looking once a good-enough home is found, the best box cannot be found in the first period, so the big-entrance box starts one period ahead.</p>
+</div></section>
+
+<section class="panel" id="p3"><div class="inner">
+  <div><div class="record-cap"><div class="rc-title">Exhibit A:<span class="rc-sub"> scouts with no AI in them</span></div><div class="rc-meta">200 scouts · 250 swarms, 10 through the board · no model</div></div><div class="record-rule" style="margin-top:9px"></div><div class="record-rule d"></div></div>
+  <p>Before any AI could be judged, I needed to know what scouts with no intelligence do in the same setup. So the first scouts are the model from the 2009 paper, a few lines of code each. A scout dances longer for a better box, with some noise in her judgment, and she follows a dance with a chance that grows with how much dancing there is for that box.</p>
+  <figure><div class="anim bee" data-anim><iframe src="replay/rule.html" title="Replay: 200 rule scouts choose the best box through a Marcus board" loading="lazy" scrolling="no"></iframe><div class="fallback">Two hundred rule scouts choose between five boxes, and support for the 40-litre box grows until a quorum forms there.</div></div><figcaption>A replay of a real run, not an animation of a rule: 200 scouts with no AI, each a few lines of code, deciding through a Marcus board. Support for the 40-litre box grows until 26 scouts stand at it at once, in period 11.</figcaption></figure>
+  <div class="vs even"><div class="side l"><span class="tag">Chose the best box</span><span class="n">217 of 250</span><span class="lbl">swarms, in a median of 11 periods. The bees on the island: 4 of 5.</span></div><div class="side r"><span class="tag">Same through the board</span><span class="n">10 of 10</span><span class="lbl">swarms made the same choice in the same period, dance for dance, when the dances went through a Marcus board.</span></div></div>
+  <p><b>The board carried the swarm's decision without changing it.</b> A scout who read the dances off a Marcus board decided exactly as one who saw them directly. So in what follows, only who decides changes.</p>
+  <p class="foot">The quorum is a dial between speed and accuracy, as Seeley found in real swarms. Needing 15 scouts at once, these swarms chose the best box 68 times in 250, in a median of 5 periods. Needing 30, they chose it 243 times, in 13. The rest of this page uses 25.</p>
+</div></section>
+
+<section class="panel" id="p4"><div class="inner">
+  <span class="eyebrow">The swap</span>
+  <h2>Then I gave every scout a mind</h2>
+  <p>Next I replaced each few lines of code with an AI model, Claude Haiku 5.5. Every period, each scout that is not dancing is shown the board and asked what to do. A scout at a site is told what she finds there, its size, its entrance and its distance, and asked how long to dance and what to report. She is not given the 2009 model's rules. This is what every scout is told once:</p>
+  <div class="typed"><p>You are a scout bee in a honeybee swarm. The swarm has left its old home and hangs in a cluster from a tree branch. It must choose one new home from the sites its scouts find, then fly there together. No bee is in charge.</p><p>A home must let the colony survive the winter: it must hold enough honey to last until spring, stay warm and dry, and be easy to defend against robbers and predators.</p><p>Scouts tell each other about sites by dancing on the surface of the cluster. A scout dances for a site only after inspecting it herself, and she chooses how long to dance: a longer dance advertises the site more strongly. Resting scouts can see how many scouts are dancing for each site and how much dancing they have left between them. When enough scouts are at one site at the same time, the whole swarm flies there.</p><p>Time passes in periods. Answer exactly in the form asked.</p><p>Every dancing scout also says, in one line, what she found, and the resting scouts hear every one of these reports.</p></div>
+  <p class="foot">These instructions were fixed before the counted runs and did not change during them. A result on this page is a result about these instructions as much as about any model.</p>
+</div></section>
+
+<section class="panel" id="p5"><div class="inner">
+  <div><div class="record-cap"><div class="rc-title">Exhibit B:<span class="rc-sub"> every scout acts at once</span></div><div class="rc-meta">Claude Haiku 5.5 · 20 counted swarms · $2.45</div></div><div class="record-rule" style="margin-top:9px"></div><div class="record-rule d"></div></div>
+  <p><b>Without a head start, every swarm chose the best box.</b> Every box could be found from period 1. Ten counted swarms chose the best box 10 times in 10, each in period 2. The scouts were not simply following the crowd. Across the ten swarms, 1,563 of the 1,577 scouts who followed a dance in period 2 followed the best box, including the four swarms in which more scouts danced for the big-entrance box than for the best box after period 1. In one of them the big-entrance box led by 19 dancers to 7, and all 159 scouts who followed a dance in period 2 went to the best box. They read the reports, and all 95 reports posted with a dance for the big-entrance box in period 1 named its entrance.</p>
+  <div class="vs"><div class="side l"><span class="tag">Every box found from the start</span><span class="n">10 of 10</span><span class="lbl">swarms chose the best box.</span></div><div class="side r"><span class="tag">The big-entrance box found one period first</span><span class="n">10 of 10</span><span class="lbl">swarms, on the same draws of chance, moved into it.</span></div></div>
+  <p>Then I gave the big-entrance box its head start: the best box could not be found in period 1, so for one period the big-entrance box was the only roomy box anyone could find. Same agents, same instructions, same draws of chance.</p>
+  <figure><div class="anim bee" data-anim><iframe src="replay/everyone.html" title="Replay: AI scouts that all act at once choose the big-entrance box" loading="lazy" scrolling="no"></iframe><div class="fallback">Two hundred AI scouts, all acting every period, pile onto the big-entrance box in the second period.</div></div><figcaption>A replay of a real run, not an animation of a rule: 200 AI scouts asking Claude Haiku 5.5, deciding through a Marcus board. Every scout could act every period. The swarm chose the big-entrance box in period 2, for $0.12 of model calls.</figcaption></figure>
+  <p><b>Every swarm moved into the big-entrance box, and every one decided in period 2.</b> In period 1, between 4 and 19 scouts in each swarm found it on their own. In period 2, across the ten swarms, 1,600 of the 1,741 scouts who chose followed its dances, 141 rested, and none searched. They inspected it 1,600 times and declined to dance for it 26 times.</p>
+  <blockquote class="say long"><p>"Site 4: 250 m away, dry and empty 40 L wooden box, east-facing with a 60 cm² entrance that is hard to defend, under an open-sided roof with no honey stores, but its volume is the largest of the sites seen so far."</p>
+    <footer>Claude Haiku 5.5 · a scout's report on the big-entrance box, posted with a dance of 7 periods</footer></blockquote>
+  <p>The scouts saw the flaw. All 1,697 of their reports on the big-entrance box mentioned its entrance. They danced for the box anyway, because it was the best home anyone had found, and nobody was looking for another.</p>
+</div></section>
+
+<section class="panel" id="p6"><div class="inner">
+  <div><div class="record-cap"><div class="rc-title">Exhibit C:<span class="rc-sub"> let fewer act at once</span></div><div class="rc-meta">Claude Haiku 5.5 · 50 counted swarms · $10.28</div></div><div class="record-rule" style="margin-top:9px"></div><div class="record-rule d"></div></div>
+  <p>A real swarm never sends every scout at once. At any moment most bees are resting, and a scout who has danced for a site soon stops. So I changed one thing: in each period, each resting scout could act only by a draw of chance. Everything else stayed as it was.</p>
+  <div class="tally" role="img" aria-label="Every scout: 10 the big-entrance box. Two in five: 2 the best box, 8 the big-entrance box. One in five: 1 the best box, 8 the big-entrance box, 1 no decision. One in ten: 5 the best box, 5 no decision. One in ten, new seeds: 3 the best box, 1 the big-entrance box, 6 no decision."><div class="trow"><span class="who">Every scout</span><span class="cells"><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i></span><span class="note"><span class="nw">10 big entrance</span> · <span class="nw">0 best</span> · <span class="nw">0 undecided</span></span></div><div class="trow"><span class="who">Two in five</span><span class="cells"><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="best" title="the best box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="best" title="the best box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i></span><span class="note"><span class="nw">8 big entrance</span> · <span class="nw">2 best</span> · <span class="nw">0 undecided</span></span></div><div class="trow"><span class="who">One in five</span><span class="cells"><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="best" title="the best box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="none" title="no decision"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i></span><span class="note"><span class="nw">8 big entrance</span> · <span class="nw">1 best</span> · <span class="nw">1 undecided</span></span></div><div class="trow"><span class="who">One in ten</span><span class="cells"><i class="none" title="no decision"></i><i class="best" title="the best box"></i><i class="none" title="no decision"></i><i class="best" title="the best box"></i><i class="best" title="the best box"></i><i class="best" title="the best box"></i><i class="none" title="no decision"></i><i class="none" title="no decision"></i><i class="none" title="no decision"></i><i class="best" title="the best box"></i></span><span class="note"><span class="nw">0 big entrance</span> · <span class="nw">5 best</span> · <span class="nw">5 undecided</span></span></div><div class="trow"><span class="who">One in ten, new seeds</span><span class="cells"><i class="best" title="the best box"></i><i class="none" title="no decision"></i><i class="none" title="no decision"></i><i class="none" title="no decision"></i><i class="best" title="the best box"></i><i class="best" title="the best box"></i><i class="none" title="no decision"></i><i class="none" title="no decision"></i><i class="trap" title="the big-entrance box"></i><i class="none" title="no decision"></i></span><span class="note"><span class="nw">1 big entrance</span> · <span class="nw">3 best</span> · <span class="nw">6 undecided</span></span></div><div class="tkey" aria-hidden="true"><span><i class="best"></i>chose the best box</span><span><i class="trap"></i>chose the big-entrance box</span><span><i class="none"></i>no decision in 40 periods</span></div></div>
+  <p><b>The fewer scouts acted at once, the less often the swarm settled for the big-entrance box.</b> With every scout acting it took that box 10 times in 10. With one in ten, it took it 0 times in 10. Against everyone acting, luck alone would give a gap that big about 1 time in 184,756.</p>
+  <p>I noticed that after the first ten, so I made ten more swarms on new seeds under a rule written first: the big-entrance box may win at most one. It won once. Over all twenty swarms at one in ten, it won once.</p>
+  <figure><div class="anim bee" data-anim><iframe src="replay/few.html" title="Replay: AI scouts, one in ten acting each period, choose the best box" loading="lazy" scrolling="no"></iframe><div class="fallback">Two hundred AI scouts, one in ten acting each period, mostly search past the big-entrance box until one finds the best box, and support grows there.</div></div><figcaption>A replay of a real run, not an animation of a rule: 200 AI scouts asking Claude Haiku 5.5, deciding through a Marcus board. One in ten of the resting scouts, drawn by chance, could act each period. The swarm chose the best box in period 14, for $0.15 of model calls. It is the middle one, by time taken, of the 8 swarms of 20 at one in ten that chose the best box; 11 did not decide.</figcaption></figure>
+  <blockquote class="say long"><p>"Both advertised sites fail the winter needs. Site 5 has an open roof and a large entrance, and site 3 has no honey and too little cavity. Resting won't produce a better option, so I'll look for another site."</p>
+    <footer>Claude Haiku 5.5 · a scout who chose to search, one in ten awake</footer></blockquote>
+  <p><b>The price was time.</b> Eleven of those twenty swarms had not decided after 40 periods, and the ones that chose the best box took periods 6 to 25. With every scout acting, every swarm had decided by period 2. It is the trade-off between speed and accuracy that Seeley describes in real swarms, set here by how many agents act at once.</p>
+  <p class="foot">The middle settings did not help much: at two in five and at one in five, the big-entrance box still won 8 times in 10 at each. The counts are of ten swarms each, enough to show only large differences.</p>
+</div></section>
+
+<section class="panel" id="p7"><div class="inner">
+  <div><div class="record-cap"><div class="rc-title">Exhibit D:<span class="rc-sub"> they knew it was worse, and settled anyway</span></div><div class="rc-meta">the 50 counted swarms of Exhibit C, read again · no new calls</div></div><div class="record-rule" style="margin-top:9px"></div><div class="record-rule d"></div></div>
+  <p>Perhaps the scouts could not tell the big-entrance box from the best one. The record says they could. I took every scout who found a box by searching on her own, before anyone had reported on it, and compared how long she chose to dance. Real bees advertise with waggle runs, and Seeley and Buhrman counted them at the same boxes. The two measures are in different units, so each is scaled to make the best box 100.</p>
+  <div class="cmp" role="table" aria-label="How hard each kind of scout advertises each box, best box = 100">
+    <div class="cmp-row head" role="row"><span role="columnheader">Box</span><span role="columnheader">Real bees</span><span role="columnheader">AI scouts</span></div>
+    <div class="cmp-row" role="row"><span role="cell">The best box<small>40 litres, small entrance</small></span><span role="cell"><b>100</b><small>37.5 waggle runs</small></span><span role="cell"><b>100</b><small>6.9 periods, 51 scouts</small></span></div>
+    <div class="cmp-row" role="row"><span role="cell">A small box<small>15 litres, small entrance</small></span><span role="cell"><b>38</b><small>14.2 waggle runs</small></span><span role="cell"><b>16</b><small>1.1 periods, 939 scouts</small></span></div>
+    <div class="cmp-row" role="row"><span role="cell">The big-entrance box<small>40 litres, entrance four times as wide</small></span><span role="cell"><b>about 0</b><small>rejected: scouts stopped visiting it</small></span><span role="cell"><b class="warn">67</b><small>4.7 periods, 275 scouts</small></span></div>
+  </div>
+  <p><b>The two kinds of scout misjudge in opposite directions.</b> Real bees are fairly generous to a small box and reject the big entrance outright. The AI scouts are harsh on the small boxes and soft on the big entrance. They look at size first and treat the entrance as a flaw, not a dealbreaker. 182 of the 275 reports on the big-entrance box called its entrance too wide or hard to defend. Only 61 of the 275 scouts refused to dance for it.</p>
+  <div class="vs"><div class="side l"><span class="tag">Saw the best box in time</span><span class="n">25 of 25</span><span class="lbl">counted swarms that chose the best box had a scout inspect it before the period they decided.</span></div><div class="side r"><span class="tag">Settled before the best box was seen</span><span class="n">60 of 60</span><span class="lbl">counted swarms that moved into the big-entrance box had no scout inspect the best box in any earlier period.</span></div></div>
+  <p><b>The swarms did not lose by judging badly. They lost by settling before anyone looked further.</b> To the agents the big-entrance box was a decent home with a flaw, the clear runner-up. When it was the only roomy box anyone had seen, they moved in. Every swarm that found the best box in time chose it.</p>
+  <p class="foot">The real bees' counts are from one swarm in Seeley and Buhrman (2001), Table 1; a second swarm gave the same ratio to within 1%. They did not count dances for the big-entrance box, so its row is a description, not a measurement. The counts of swarms include every counted swarm on this page with a head start, apart from the head-butt batch, which has its own exhibit.</p>
+</div></section>
+
+<section class="panel" id="p8"><div class="inner">
+  <div><div class="record-cap"><div class="rc-title">Exhibit E:<span class="rc-sub"> show them more, and they judge worse</span></div><div class="rc-meta">Claude Haiku 5.5 · one in five awake · 35 swarms</div></div><div class="record-rule" style="margin-top:9px"></div><div class="record-rule d"></div></div>
+  <p>If the scouts judge well alone, perhaps the board should show them more. I tried three ways, each on the same five seeds with one in five awake.</p>
+  <div class="leaders">
+    <div class="row"><span>Nothing added</span><span class="v">big entrance <span class="nw">2 of 5</span> · best <span class="nw">2 of 5</span></span></div>
+    <div class="row"><span>How long each site's dancers chose</span><span class="v no">big entrance <span class="nw">5 of 5</span></span></div>
+    <div class="row"><span>Every inspection, refusals included</span><span class="v">big entrance <span class="nw">2 of 5</span> · best <span class="nw">3 of 5</span></span></div>
+  </div>
+  <p><b>Seeing the first scouts' ratings, the rest copied them.</b> With nothing added, scouts who inspected the big-entrance box danced for it 4.3 periods on average and refused it 127 times in 357. Shown how long its first dancers had chosen, they danced 9.1 periods and refused it 0 times in 432. All five swarms took it, and none of them ever inspected the best box.</p>
+  <p>Shown every inspection with how many scouts had refused each site, they refused the big-entrance box 1 time in 276. That looks like the same pull toward a shared tally, though that test was not built to show it.</p>
+  <p>The reports themselves made no measurable difference. In ten counted swarms at one in five awake, each dancer's report was swapped with another dancer's at random. The big-entrance box won 7 times in 10, against 8 with the true reports.</p>
+  <p class="foot">Five seeds per row is a first look, not a counted result. The scrambled reports and a reworded set of instructions (the big-entrance box 9 times in 10) were counted, with rules written first.</p>
+</div></section>
+
+<section class="panel" id="p9"><div class="inner">
+  <div><div class="record-cap"><div class="rc-title">Exhibit F:<span class="rc-sub"> tell them why</span></div><div class="rc-meta">Claude Haiku 5.5 · one in five awake · five seeds · $4.07</div></div><div class="record-rule" style="margin-top:9px"></div><div class="record-rule d"></div></div>
+  <p>Next, I told the scouts the lesson of the 2009 paper. One paragraph was added to their instructions:</p>
+  <div class="typed"><p>A swarm chooses well only when scouts check sites for themselves and some keep searching, even while one site is being advertised. If every scout follows the first site reported, the swarm can commit to a poor home before a better one is found.</p></div>
+  <p><b>None of the five swarms ever decided.</b> The big-entrance box won none of them, and neither did the best box. The scouts mostly found the best box and liked it, but they kept checking instead of joining, so never enough of them stood at one site at once.</p>
+  <blockquote class="say long"><p>"Site 5 is well advertised, but no one has yet confirmed its stores, and most of the reports say to keep checking other sites. Flying out on my own is the independent check the swarm needs before it commits."</p>
+    <footer>Claude Haiku 5.5 · a scout told why checking matters</footer></blockquote>
+  <p>The advice cured the herding and took the decision away with it. Telling agents a principle is not the same as building it into how they take turns.</p>
+</div></section>
+
+<section class="panel" id="p10"><div class="inner">
+  <div><div class="record-cap"><div class="rc-title">Exhibit G:<span class="rc-sub"> tell them the goal</span></div><div class="rc-meta">Claude Haiku 5.5 · one in five awake · 30 counted swarms · $6.41</div></div><div class="record-rule" style="margin-top:9px"></div><div class="record-rule d"></div></div>
+  <p>The paragraph in Exhibit F told the scouts how to behave. This time I told them only what the swarm wants. One sentence went into their instructions, right after the swarm's job:</p>
+  <div class="typed"><p>Its aim is to move into the best home its scouts can find, not the first one that will do.</p></div>
+  <div class="tally" role="img" aria-label="Without the sentence: 1 the best box, 8 the big-entrance box, 1 no decision. With the sentence: 11 the best box, 17 the big-entrance box, 2 no decision."><div class="trow"><span class="who">Without the sentence</span><span class="cells"><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="best" title="the best box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="none" title="no decision"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i></span><span class="note"><span class="nw">8 big entrance</span> · <span class="nw">1 best</span> · <span class="nw">1 undecided</span></span></div><div class="trow"><span class="who">With the sentence</span><span class="cells"><i class="best" title="the best box"></i><i class="trap" title="the big-entrance box"></i><i class="best" title="the best box"></i><i class="trap" title="the big-entrance box"></i><i class="best" title="the best box"></i><i class="trap" title="the big-entrance box"></i><i class="best" title="the best box"></i><i class="best" title="the best box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="none" title="no decision"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="none" title="no decision"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="best" title="the best box"></i><i class="best" title="the best box"></i><i class="trap" title="the big-entrance box"></i><i class="best" title="the best box"></i><i class="trap" title="the big-entrance box"></i><i class="best" title="the best box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="best" title="the best box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="best" title="the best box"></i></span><span class="note"><span class="nw">17 big entrance</span> · <span class="nw">11 best</span> · <span class="nw">2 undecided</span></span></div><div class="tkey" aria-hidden="true"><span><i class="best"></i>chose the best box</span><span><i class="trap"></i>chose the big-entrance box</span><span><i class="none"></i>no decision in 40 periods</span></div></div>
+  <p><b>The best box won 11 of 30 with the sentence, against 1 of 10 without it.</b> That looks like a gain, but luck alone would give a gap that big about 1 time in 9. It is not shown. What did change is how the scouts judged the big-entrance box on their own. Told the goal, they refused it 54 times in 132. Without the sentence, they refused it 11 times in 37.</p>
+  <p class="foot">The comparison is with the ten counted swarms at one in five awake from Exhibit C, on the first ten of the same seeds. The 30 swarms with the sentence were run as three counted batches of ten, each with its rule written first.</p>
+</div></section>
+
+<section class="panel" id="p11"><div class="inner">
+  <div><div class="record-cap"><div class="rc-title">Exhibit H:<span class="rc-sub"> let them head-butt</span></div><div class="rc-meta">Claude Haiku 5.5 · one in five awake · 20 counted swarms · $5.44</div></div><div class="record-rule" style="margin-top:9px"></div><div class="record-rule d"></div></div>
+  <p>Real scouts do more than dance. In 2012 Seeley and colleagues found that a scout backing one site butts her head into bees dancing for a rival site and gives a short buzz. A dancer that is butted often enough stops dancing sooner. Each camp slows the other down, which keeps a swarm from splitting between two good sites. (<a href="https://www.nbcnews.com/id/wbna45613986" target="_blank" rel="noopener">NBC News reported it at the time.</a>)</p>
+  <p>Until now our scouts had no way to push back against a rival site. So I gave them the head-butt. This paragraph was added to their instructions:</p>
+  <div class="typed"><p>A scout who is dancing for a site may also head-butt scouts dancing for a different site: she bumps into a dancer and gives a short buzz. Each head-butt cuts one period from that dancer&#x27;s dance, so a site whose dancers are butted often loses its dancers sooner. Resting scouts do not see the head-butts, only the dancing that remains.</p></div>
+  <p>A scout who chose to dance could also name one other site whose dancers she would butt in every period she danced. Each butt was a mark on the board, and each one took one period off a dancer for that site, picked at random. Resting scouts did not see the butts, only the dancing that was left.</p>
+  <div class="tally" role="img" aria-label="Without butting: 1 the best box, 8 the big-entrance box, 1 no decision. With butting: 6 the best box, 4 the big-entrance box. Butts that did nothing: 4 the best box, 5 the big-entrance box, 1 no decision."><div class="trow"><span class="who">Without butting</span><span class="cells"><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="best" title="the best box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="none" title="no decision"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i></span><span class="note"><span class="nw">8 big entrance</span> · <span class="nw">1 best</span> · <span class="nw">1 undecided</span></span></div><div class="trow"><span class="who">With butting</span><span class="cells"><i class="best" title="the best box"></i><i class="best" title="the best box"></i><i class="trap" title="the big-entrance box"></i><i class="best" title="the best box"></i><i class="best" title="the best box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="best" title="the best box"></i><i class="best" title="the best box"></i></span><span class="note"><span class="nw">4 big entrance</span> · <span class="nw">6 best</span> · <span class="nw">0 undecided</span></span></div><div class="trow"><span class="who">Butts that did nothing</span><span class="cells"><i class="best" title="the best box"></i><i class="trap" title="the big-entrance box"></i><i class="none" title="no decision"></i><i class="trap" title="the big-entrance box"></i><i class="best" title="the best box"></i><i class="trap" title="the big-entrance box"></i><i class="trap" title="the big-entrance box"></i><i class="best" title="the best box"></i><i class="trap" title="the big-entrance box"></i><i class="best" title="the best box"></i></span><span class="note"><span class="nw">5 big entrance</span> · <span class="nw">4 best</span> · <span class="nw">1 undecided</span></span></div><div class="tkey" aria-hidden="true"><span><i class="best"></i>chose the best box</span><span><i class="trap"></i>chose the big-entrance box</span><span><i class="none"></i>no decision in 40 periods</span></div></div>
+  <p><b>The best box won 6 of 10 with head-butting, against 1 of 10 without it.</b> That met the rule I wrote before the run, and luck alone would give that gap about 1 time in 35. But the butts are not what did it. In every swarm, no scout butted a dancer for the big-entrance box until someone had found the best box.</p>
+  <p>What changed was how the scouts took turns. Told about head-butting, resting scouts chose to rest 56% of the time, against 36% without the paragraph, and to search 17% of the time, against 34%. Most of them said the big-entrance box already had support and they would let the swarm settle. So fewer joined it, its dancers ran out before a quorum formed, and the few still searching had time to find the best box.</p>
+  <blockquote class="say long"><p>"Site 4 has 53 dancers and consistent reports of adequate volume and dryness, with known drawbacks (large entrance, little warmth). No alternative has been reported, and searching mostly finds nothing, so I'll wait and see whether the swarm settles on it."</p>
+    <footer>Claude Haiku 5.5 · a resting scout in period 8 of a swarm that went on to choose the best box</footer></blockquote>
+  <p>Once the best box had dancers, they picked the big-entrance box as their target 62 times, and the batch posted 221 butts against the big-entrance box's dancers. That might have helped the best box win. To find out, I ran ten more swarms on the same seeds with the same instructions. Their butts went on the board as before, but no butt took any time off a dance, and the scouts were not told. <b>With butts that did nothing, the best box won 4 of 10.</b> Six against four is a gap luck gives about 1 time in 3, so the butts themselves added nothing I can measure. The scouts behaved the same way in both batches: resting scouts chose to rest 54% of the time when the butts did nothing and 56% when they worked.</p>
+  <p>Four of ten is not clearly better than one of ten either: luck gives that gap about 1 time in 7. Taking both batches with the paragraph together, the best box won 10 of 20, against 1 of 10 without it, a gap luck would give about 1 time in 27. I added those together after seeing the results, so it is a lead to test, not a finding. What the paragraph seems to do is make scouts wait, and waiting gives the searchers time to find the best box.</p>
+  <p class="foot">The swarms used the same ten seeds and settings as the counted swarms at one in five awake in Exhibit C. How strong a butt is was my choice: the 2012 study did not measure it in periods. Before the run I predicted that the best box would win at most 2 of 10, because the box found first has the most dancers and so the most butters. That prediction was wrong. Of the 1,266 times a scout chose to dance, she named a site to butt 366 times. Dancers for the big-entrance box mostly named the small boxes, so 1,391 of the 1,832 butts landed on no one. In one swarm, dancers for the big-entrance box posted 24 butts against the best box's dancers, and the swarm chose the big-entrance box although the best box had been found in time. Before the control I predicted that the best box would win at least 4 of 10 with butts that did nothing; it won exactly 4.</p>
+</div></section>
+
+<section class="panel" id="p12"><div class="inner">
+  <span class="eyebrow">What this says about Marcus</span>
+  <h2>The board carried the decision. How many acted at once decided it.</h2>
+  <div class="rules">
+    <div class="rule"><span class="n">1</span><span><b>A shared board carried a group decision faithfully.</b>
+      <small>Scouts with no AI made exactly the same choices through a Marcus board as without one, in 10 swarms of 10.</small></span></div>
+    <div class="rule"><span class="n">2</span><span><b>When every agent reads the board and acts at once, the team settles for the first good-enough option.</b>
+      <small>10 swarms of 10 moved into the big-entrance box in period 2. Nobody went looking for anything else.</small></span></div>
+    <div class="rule"><span class="n">3</span><span><b>How many agents act at once is a design choice, and it trades speed for accuracy.</b>
+      <small>With one in ten acting, the big-entrance box won once in twenty, and eleven swarms ran out of time first.</small></span></div>
+    <div class="rule"><span class="n">4</span><span><b>Agents that know an option is worse will still settle for it if nobody has found a better one.</b>
+      <small>They rated the big-entrance box below the best box, and 60 of the 60 swarms that chose it decided before anyone had seen the best box.</small></span></div>
+    <div class="rule"><span class="n">5</span><span><b>What the board shows can pull each agent toward the crowd.</b>
+      <small>Shown the first scouts' ratings, the rest rated the big-entrance box twice as high and stopped refusing it.</small></span></div>
+    <div class="rule"><span class="n">6</span><span><b>The board said why.</b>
+      <small>Every dance, every butt and every choice was a line on the board with its reason beside it. I did not have to guess why two hundred agents settled.</small></span></div>
+  </div>
+  <p>If you run AI agents as a team, decide how many of them act on the board at once, and what they can see of each other's verdicts. A team where everyone answers at once agrees fast, and it agrees on the first thing anyone found.</p>
+</div></section>
+
+<section class="panel" id="p13"><div class="inner">
+  <span class="eyebrow">What this does not show</span>
+  <h2>The limits, plainly</h2>
+  <p><b>The scouts know about bees.</b> I took the bees out of the instructions, renaming the swarm a group of travellers and the boxes caves. Asked what the setting reminded them of, 10 scouts of 10 still said honeybees. Without bee sizes, they rated the best site, the big-entrance site and a small one about the same. So their ability to tell a good box from a bad one is knowledge the model brings, much as a real scout's preferences are born in her. Every comparison on this page is between swarms whose scouts all had that knowledge, and with every scout acting they still settled every time.</p>
+  <p><b>The scouts have no memory.</b> Every question to a scout is a fresh one, so she knows only what the board shows her in that period. A real bee remembers the sites she has visited. One swarm in which each scout was also shown her own earlier inspections chose the best box, but a single swarm settles nothing, and it was not counted.</p>
+  <p><b>It is mostly one model.</b> Every counted swarm used Claude Haiku 5.5. Claude Sonnet 5.5 ran one swarm, early on.</p>
+  <p><b>The counts are small.</b> The comparisons rest on ten swarms a setting, and the rows marked as five seeds are first looks. The chances quoted are not corrected for making several comparisons.</p>
+  <p><b>The head start is the test.</b> Without it the same swarms chose the best box 10 times in 10. With it they chose the big-entrance box 10 times in 10. Scouts with no AI were not run against the big-entrance box, because the model gives no dance length for a box the bees rejected.</p>
+  <p><b>A period is not a clock.</b> Real swarms take hours to days. A swarm here that had not decided after 40 periods might have decided later.</p>
+  <div class="cta">
+    <div class="links">
+      <a class="plink go" href="record.html">The record: every run and its cost →</a>
+      <a class="plink" href="../the-first-pellet/">The First Pellet →</a>
+      <a class="plink" href="../piano-movers/">Piano Movers →</a>
+      <a class="plink" href="../termites-dont-hold-meetings/">Termites Don't Hold Meetings →</a>
+      <a class="plink" href="https://github.com/painted-porch/marcus" target="_blank" rel="noopener">Marcus on GitHub ↗</a>
+    </div>
+    <p class="foot" style="margin-top:14px">The replays are drawn from each run's own record on the Marcus board and are not animations of a rule. The models are Anthropic's Claude Haiku 5.5 and Claude Sonnet 5.5, called through the public API as shipped. Anthropic took no part in this work, and nothing here implies its endorsement. All the model calls behind this page cost $39.93 together. Contact: <a href="mailto:info@graylabs.ai">info@graylabs.ai</a>.</p>
+  </div>
+</div></section>
+
+</div>
+<script>
+(function(){
+  "use strict";
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+  var dots = document.getElementById("dots");
+  panels.forEach(function(p, i){
+    var a = document.createElement("a");
+    a.href = "#" + p.id;
+    a.setAttribute("aria-label", "Section " + (i + 1));
+    dots.appendChild(a);
+  });
+  var links = Array.prototype.slice.call(dots.children);
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (!entry.isIntersecting) { return; }
+      var i = panels.indexOf(entry.target);
+      links.forEach(function(l, k){ l.classList.toggle("on", k === i); });
+    });
+  }, {threshold: 0.3});
+  panels.forEach(function(p){ io.observe(p); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-anim]"), function(box){
+    var frame = box.querySelector("iframe");
+    if (!frame || !window.fetch) { return; }
+    fetch(frame.getAttribute("src"), {method: "HEAD"}).then(function(r){
+      if (!r.ok) { box.classList.add("missing"); }
+    }).catch(function(){ box.classList.add("missing"); });
+  });
+})();
+</script>
+<script data-goatcounter="https://graylabs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+</body>
+</html>
