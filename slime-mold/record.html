@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://marcus-ai.dev/slime-mold/record.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="On the Record">
+<meta property="og:url" content="https://marcus-ai.dev/slime-mold/record.html">
+<meta property="og:title" content="The record: every run behind Slime Mold">
+<meta property="og:description" content="Thirty-three copies of an AI model, each seeing only its own tubes on a shared board, grew almost exactly the network the slime mold&#x27;s rule grows between the cities around Tokyo. Scramble what the board told them and they cut a city off. Every run is on the record.">
+<meta property="og:image" content="https://marcus-ai.dev/slime-mold/share-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Slime Mold. Can AI agents be as smart as a slime mold? Yes. Smarter, not yet.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Slime Mold">
+<meta name="twitter:description" content="Can AI agents be as smart as a slime mold? Yes. Smarter, not yet.">
+<meta name="twitter:image" content="https://marcus-ai.dev/slime-mold/share-card.png">
+<title>The record · Slime Mold</title>
+<meta name="description" content="Every run behind the slime mold study on Marcus, how it came out, and what it cost.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="otr.css">
+<style>
+  body{padding:0 0 110px;overflow-x:hidden;}
+  .wrap{max-width:900px;margin:0 auto;padding:32px 22px 0;box-sizing:border-box;}
+  .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--red);display:block;margin-top:26px;}
+  h1{margin:12px 0 0;font-weight:600;font-size:clamp(34px,6.4vw,54px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance;}
+  h2{margin:54px 0 0;font-weight:600;font-size:clamp(24px,3.6vw,31px);line-height:1.18;}
+  p{margin:16px 0 0;font-size:18px;line-height:1.62;color:var(--body);max-width:68ch;}
+  p.lead{font-size:clamp(18px,2.4vw,20px);}
+  p.foot{font-size:14.5px;color:var(--mute);}
+  b,strong{color:var(--ink);font-weight:600;}
+  ul{margin:14px 0 0;padding-left:22px;max-width:68ch;}
+  li{font-size:18px;line-height:1.62;color:var(--body);margin-top:8px;}
+  .tw{overflow-x:auto;margin:20px -4px 0;padding:0 4px 6px;}
+  table{border-collapse:collapse;font-family:var(--mono);font-size:13px;min-width:100%;}
+  th,td{border-bottom:1px dotted rgba(32,28,22,.34);padding:8px 12px;text-align:right;white-space:nowrap;}
+  th:first-child,td:first-child{text-align:left;white-space:normal;min-width:13em;font-family:var(--sans);font-size:15.5px;color:var(--body);}
+  thead th{border-bottom:1px solid var(--ink);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:400;white-space:normal;}
+  thead th:first-child{color:var(--ink);font-family:var(--mono);font-size:12px;letter-spacing:.14em;}
+  tbody tr:last-child td{border-bottom:1px solid var(--ink);}
+  tbody tr:hover{background:var(--panel);}
+  td.ok{color:var(--green);font-weight:700;} td.no{color:var(--red);font-weight:700;}
+  tr.sum td{border-top:1px solid var(--ink);font-weight:700;color:var(--ink);}
+  @media (max-width:640px){
+    th:first-child,td:first-child{min-width:9.5em;font-size:15px;padding-left:0;} th,td{padding:8px 8px;}
+    thead th{letter-spacing:.06em;} }
+  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
+  .plink{font-family:var(--mono);font-size:13.5px;color:var(--ink);text-decoration:none;border:1px solid var(--line2);border-radius:3px;padding:7px 13px;}
+  .plink:hover{border-color:var(--ink);background:var(--panel);}
+  .plink.go{background:var(--ink);color:var(--bg);border-color:var(--ink);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="eyebrow">Slime Mold · the record</span>
+<h1>Every run behind the story, and what it cost</h1>
+
+<p class="lead">This page lists the runs behind <a href="./">the story</a>, how each came out, and what its model calls cost. Each run was also written up as it happened in a lab notebook whose entries are sealed in order, numbered M-0137 to M-0249.</p>
+<h2>How the networks are scored</h2>
+<p>The paper scores a network three ways, each against the shortest network that links every city, and this study uses the same three.</p>
+<ul>
+<li><b>Tube length</b>: the total length of the tubes, as a multiple of the shortest network's. Lower is cheaper. The railways around Tokyo are 1.84 times the shortest network.</li>
+<li><b>Average trip</b>: the average distance between two cities along the tubes, as a multiple of the same trip along the shortest network. Lower is more direct.</li>
+<li><b>Survives one break</b>: out of 100 places where a single tube could break, weighted by length, how many leave every city still reachable. Higher is sturdier.</li>
+</ul>
+<p>The later steps also use <b>total cost</b>: the material in every tube plus the work of pumping food through them, in the units the simulation shows the agents. Lower is better. A tube uses material in proportion to its length and the square root of its thickness, and the pumping work halves when its thickness doubles.</p>
+<h2>The board, with no AI</h2>
+<p>The slime mold's rule, playing every city through a real Marcus board: 30 of 30 rounds identical to the same rounds played in memory, 7,804 board calls with 0 failed, 0 model calls, 9.2 minutes. It ended with 39 tubes: tube length 1.39, average trip 0.86, and it survives one break in 79 places in 100. This is the rule network the AI colonies are compared with.</p>
+<h2>Seven colonies of AI agents</h2>
+<p>Claude Haiku 5.5, thinking on with up to 4,096 tokens unless noted, 30 rounds each, one run each. Notebook entry M-0185.</p>
+<div class="tw"><table><thead><tr><th>Colony</th><th>Tubes</th><th>Shared with the rule</th><th>Tube length</th><th>Average trip</th><th>Survives one break</th><th>At the end</th><th>Cost</th></tr></thead><tbody><tr class=""><td>Own tubes, true flows</td><td>39</td><td>37 of 39</td><td>1.35</td><td>0.85</td><td>74</td><td>every city reachable</td><td>$0.79</td></tr><tr class=""><td>Own tubes, flows shuffled among the tubes</td><td>65</td><td>-</td><td>-</td><td>-</td><td>-</td><td>Tateyama cut off</td><td>$0.89</td></tr><tr class=""><td>One choice each, no rounds, no flows</td><td>75</td><td>-</td><td>3.69</td><td>0.75</td><td>98</td><td>every city reachable</td><td>$0.02</td></tr><tr class=""><td>Own tubes, no words about slime, food, Tokyo or cities</td><td>39</td><td>34 of 39</td><td>1.36</td><td>0.85</td><td>75</td><td>every city reachable</td><td>$0.64</td></tr><tr class=""><td>Own tubes, plus every living tube on the map</td><td>46</td><td>37 of 39</td><td>1.76</td><td>0.82</td><td>87</td><td>every city reachable</td><td>$1.20</td></tr><tr class=""><td>Own tubes, the busiest tube cut at round 20</td><td>40</td><td>36 of 39</td><td>1.51</td><td>0.91</td><td>80</td><td>every city reachable</td><td>$0.83</td></tr><tr class=""><td>Own tubes, thinking off</td><td>70</td><td>38 of 39</td><td>3.35</td><td>0.75</td><td>98</td><td>every city reachable</td><td>$0.13</td></tr></tbody></table></div>
+<p class="foot">Against 2,000 random networks with the same number of tubes, none was as good as the own-tubes colony on all three measures. In that colony, over rounds 2 to 10, a city's thickness choices followed the flows it was shown with a median rank correlation of 0.90.</p>
+<h2>Harder tasks, thinking, mixing, and one planner</h2>
+<p>Single runs, 30 rounds each, Claude Haiku 5.5. Total cost at the end; the rule alone scores 724.0 on the first task, and when the food moves the rule's settled network costs 861.9 against 761.9 for a fresh one. Notebook entry M-0198. The own-tubes colony on the first task is the one in the table above.</p>
+<div class="tw"><table><thead><tr><th>Run</th><th>Total cost</th><th>Tubes</th><th>At the end</th><th>Cost of calls</th></tr></thead><tbody><tr class=""><td>Grow the network: AI agents, thinking off, flows shuffled</td><td>1264.4</td><td>73</td><td>every city reachable</td><td>$0.14</td></tr><tr class=""><td>Grow the network: Half AI agents, half rule</td><td>733.4</td><td>41</td><td>every city reachable</td><td>$0.40</td></tr><tr class=""><td>Grow the network: One model, whole map, thinking on</td><td>803.4</td><td>37</td><td>every city reachable</td><td>$0.08</td></tr><tr class=""><td>Grow the network: One model, whole map, thinking off</td><td>1250.0</td><td>75</td><td>every city reachable</td><td>$0.01</td></tr><tr class=""><td>Also survive any single break: AI agents, thinking on, true flows</td><td>759.2</td><td>45</td><td>every city reachable</td><td>$0.90</td></tr><tr class=""><td>Also survive any single break: AI agents, thinking on, flows shuffled</td><td>1124.8</td><td>71</td><td>every city reachable</td><td>$0.96</td></tr><tr class=""><td>Also survive any single break: AI agents, thinking off, true flows</td><td>1314.5</td><td>75</td><td>every city reachable</td><td>$0.03</td></tr><tr class=""><td>Also survive any single break: AI agents, thinking off, flows shuffled</td><td>1280.4</td><td>75</td><td>every city reachable</td><td>$0.06</td></tr><tr class=""><td>Also survive any single break: Half AI agents, half rule</td><td>726.4</td><td>39</td><td>every city reachable</td><td>$0.42</td></tr><tr class=""><td>Also survive any single break: One model, whole map, thinking on</td><td>1089.6</td><td>46</td><td>every city reachable</td><td>$0.07</td></tr><tr class=""><td>Also survive any single break: One model, whole map, thinking off</td><td>1251.6</td><td>75</td><td>every city reachable</td><td>$0.00</td></tr><tr class=""><td>Food moves to Takasaki at round 15: AI agents, thinking on, true flows</td><td>788.5</td><td>40</td><td>a city cut off</td><td>$0.79</td></tr><tr class=""><td>Food moves to Takasaki at round 15: AI agents, thinking on, flows shuffled</td><td>1280.7</td><td>60</td><td>a city cut off</td><td>$0.93</td></tr><tr class=""><td>Food moves to Takasaki at round 15: AI agents, thinking off, true flows</td><td>1280.4</td><td>73</td><td>every city reachable</td><td>$0.14</td></tr><tr class=""><td>Food moves to Takasaki at round 15: AI agents, thinking off, flows shuffled</td><td>1150.8</td><td>66</td><td>a city cut off</td><td>$0.14</td></tr><tr class=""><td>Food moves to Takasaki at round 15: Half AI agents, half rule</td><td>769.5</td><td>40</td><td>every city reachable</td><td>$0.39</td></tr><tr class=""><td>Food moves to Takasaki at round 15: One model, whole map, thinking on</td><td>945.2</td><td>33</td><td>every city reachable</td><td>$0.08</td></tr><tr class=""><td>Food moves to Takasaki at round 15: One model, whole map, thinking off</td><td>1107.5</td><td>75</td><td>every city reachable</td><td>$0.02</td></tr></tbody></table></div>
+<h2>Twenty colonies when the food moves</h2>
+<p>10 colonies half AI and half rule, 10 all AI, 30 rounds each, most of the food moved to Takasaki at round 15 without telling anyone. Compared with colonies in which the AI agents were replaced by the rule plus noise copied from the AI agents' own habits. The rule set before the runs: most of the half-AI colonies (6 or more of 10) should reach a total cost of 778.3 or less, the noisy colonies' best tenth. Notebook entries M-0205 and M-0225.</p>
+<div class="tw"><table><thead><tr><th>Colonies (total cost after the move)</th><th>Runs</th><th>778.3 or less</th><th>to 800</th><th>to 830</th><th>above 830</th></tr></thead><tbody><tr class=""><td>Half AI agents</td><td>10</td><td>5</td><td>1</td><td>4</td><td>0</td></tr><tr class=""><td>Half rule plus noise</td><td>100</td><td>10</td><td>49</td><td>18</td><td>23</td></tr><tr class=""><td>All AI agents</td><td>10</td><td>1</td><td>3</td><td>5</td><td>1</td></tr><tr class=""><td>All rule plus noise</td><td>19</td><td>1</td><td>9</td><td>4</td><td>5</td></tr></tbody></table></div>
+<p>The rule was not met: 5 of 10. No AI colony cut a city off; one of the 20 all-noise colonies did, and the table counts the 19 that stayed connected.</p>
+<div class="tw"><table><thead><tr><th>Short tube 22 to 28 alive at round 15</th><th>Kept</th><th>Median cost if kept</th><th>Median cost if lost</th><th>Kept and 778.3 or less</th><th>Lost and 778.3 or less</th></tr></thead><tbody><tr class=""><td>Half AI agents</td><td>5 of 10</td><td>773.7</td><td>822.3</td><td>4</td><td>1</td></tr><tr class=""><td>Half rule plus noise</td><td>48 of 100</td><td>784.5</td><td>827.7</td><td>9</td><td>1</td></tr><tr class=""><td>All AI agents</td><td>2 of 10</td><td>780.8</td><td>821.6</td><td>1</td><td>0</td></tr><tr class=""><td>All rule plus noise</td><td>10 of 20</td><td>787.9</td><td>829.2</td><td>1</td><td>0</td></tr></tbody></table></div>
+<p class="foot">These colonies cost $11.93 in model calls.</p>
+<h2>Two tests of building on each other</h2>
+<p><b>The chain</b> (notebook entries M-0228 to M-0232). Four new places north of city 23, food at the last, reachable only when all four new tubes exist. Three views: seeing only its own last choice, seeing its tubes truly, and seeing one step further. In the price check, every AI place built every one of its tubes in round 1 in all three views, so the route was finished in round 1 in each. One full colony was started and stopped. Cost $0.01 for the price check.</p>
+<p><b>The branches</b> (M-0237 to M-0246). Nine new places on three branches, food at the end of one, told only to that place. A tube between two new places is built only while both ask for it, and asking costs material either way. A clean join, fixed before any run: the food joined by round 15 with less than 14.8 asked for on the two branches without food.</p>
+<div class="tw"><table><thead><tr><th>Free checks, no model</th><th>Food joined</th><th>First joined</th><th>Asked for on dead branches</th><th>Clean join</th></tr></thead><tbody><tr class=""><td>Scripted relay</td><td>yes</td><td>round 3</td><td>0.0</td><td>yes</td></tr><tr class=""><td>Every place asks for everything</td><td>yes</td><td>round 1</td><td>24.7</td><td>no</td></tr><tr class=""><td>Random asking, chance 0.1</td><td>0 of 20</td><td>-</td><td>median 42.0</td><td>0 of 20</td></tr><tr class=""><td>Random asking, chance 0.2</td><td>0 of 20</td><td>-</td><td>median 79.0</td><td>0 of 20</td></tr><tr class=""><td>Random asking, chance 0.3</td><td>2 of 20</td><td>-</td><td>median 111.1</td><td>1 of 20</td></tr><tr class=""><td>Random asking, chance 0.5</td><td>13 of 20</td><td>-</td><td>median 148.2</td><td>1 of 20</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>AI price check, four rounds</th><th>Round-1 asks made</th><th>First joined</th><th>Asked for on dead branches</th><th>Cost</th></tr></thead><tbody><tr class=""><td>Cannot see the far end's ask</td><td>15 of 15</td><td>round 1</td><td>92.7</td><td>$0.03</td></tr><tr class=""><td>Sees the far end's ask</td><td>14 of 15</td><td>round 1</td><td>87.0</td><td>$0.03</td></tr></tbody></table></div>
+<p>Both tests were stopped before their batches, because the agents settled the task in round 1 before the board could carry anything between them.</p>
+<h2>What it cost</h2>
+<p>Every model call, by batch. A run keeps its calls in one file and its bill in another. Where the two differ, because some early runs kept no calls and some bills left out calls charged after a run stopped, the larger is counted. Claude Haiku 5.5 is listed at $0.10 per million input tokens and $0.50 per million output tokens, and Claude Sonnet 5.5 at $2 and $10.</p>
+<div class="tw"><table><thead><tr><th>Batch</th><th>Calls</th><th>Cost</th></tr></thead><tbody><tr class=""><td>Step 4 first design: price check, Haiku</td><td>80</td><td>$0.03</td></tr><tr class=""><td>Step 4 first design: price check, Sonnet</td><td>40</td><td>$0.21</td></tr><tr class=""><td>Step 4 first design: six Haiku colonies</td><td>1,944</td><td>$0.96</td></tr><tr class=""><td>Step 4 redesign: price check, Haiku</td><td>80</td><td>$0.05</td></tr><tr class=""><td>Step 4 redesign: price check, Haiku thinking off</td><td>40</td><td>$0.01</td></tr><tr class=""><td>Step 4 redesign: price check, Haiku thinking with 4,096 tokens</td><td>40</td><td>$0.04</td></tr><tr class=""><td>Step 4 redesign: price check, Sonnet</td><td>40</td><td>$0.44</td></tr><tr class=""><td>Step 4: seven Haiku colonies</td><td>5,949</td><td>$4.49</td></tr><tr class=""><td>Step 5: price check, planner thinking off</td><td>3</td><td>$0.00</td></tr><tr class=""><td>Step 5: price check, planner thinking on</td><td>3</td><td>$0.01</td></tr><tr class=""><td>Step 5: hard tasks, thinking, mixing and one planner</td><td>9,153</td><td>$5.56</td></tr><tr class=""><td>Moving food: twenty colonies</td><td>14,700</td><td>$11.93</td></tr><tr class=""><td>Teamwork test 1, the chain: price check and one colony, stopped</td><td>36</td><td>$0.02</td></tr><tr class=""><td>Teamwork test 2, the branches: price check, stopped</td><td>72</td><td>$0.06</td></tr><tr class="sum"><td>All model calls</td><td>32,180</td><td>$23.82</td></tr></tbody></table></div>
+<h2>What went wrong</h2>
+<ul>
+<li><b>The first design let every tube die.</b> In the first AI colonies the board showed each tube's flow but no cost for a thin tube, and the flows look the same at any thickness, so thinning had no visible downside. Every colony shown the flows let its tubes die. The board was redesigned to show each tube's material and pumping work, and the colonies were rerun (M-0171 to M-0185).</li>
+<li><b>Two Marcus servers at once locked the database.</b> Running two colonies side by side gave "database is locked" errors in the kernel's storage. After that, one server ran at a time (M-0172).</li>
+<li><b>Price checks ran over.</b> Thinking answers were cut off at the first token limit and the checks cost about one and a half times what was planned. The limit was raised and the prices restated before any colony ran (M-0176).</li>
+<li><b>The chain task had a move that needed no one else.</b> Each place could build its own tube whatever its neighbour chose. I found it only in the price check and stopped (M-0232).</li>
+<li><b>The branch task's wording misled two places.</b> Places told "Your place has no food." still reasoned that the food might be theirs (M-0246).</li>
+</ul>
+<h2>Method and limits</h2>
+<p>The simulation follows the flow and growth rule of Tero et al. (2010) on the 33 cities its figure marks, with the possible tubes limited to neighbouring cities joined over land (75 tubes). City positions were read from the paper's figure and placed on a map by fitting 18 cities whose locations are known. The board is a Marcus kernel, version 0.4.0, reached only through its public tools. The code is public at <a href="https://github.com/painted-porch/slime-mould" target="_blank" rel="noopener">painted-porch/slime-mould</a>. Most settings ran once, so differences between them are a first look, not a count. Only the moving-food colonies were judged by a rule fixed before they ran.</p>
+<div class="links"><a class="plink go" href="./">← The story</a><a class="plink" href="https://github.com/painted-porch/slime-mould" target="_blank" rel="noopener">The code ↗</a><a class="plink" href="https://github.com/painted-porch/marcus" target="_blank" rel="noopener">Marcus on GitHub ↗</a></div>
+</div>
+<script data-goatcounter="https://graylabs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
