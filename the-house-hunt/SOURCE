@@ -1,6 +1,6 @@
 painted-porch/honeybee-swarm (private)
-86394e32c5bad29bad23bd198c4651726210802f
-the pages built by site/build.py --publish and copied from site/the-house-hunt/ at 86394e3 (main, PR #6), 2026-12-16: re-led on the achievement (10 of 10 swarms chose the best home, real bees 4 of 5), scouts drawn as honeybees in the replays; the front-page card from site/front-page-card.html at 86394e3
+93cca63f57d5552648dc6cf4f6079d7aa6cb115f
+the pages built by site/build.py --publish and copied from site/the-house-hunt/ at 93cca63 (main, PR #7), 2026-12-16: re-led on the achievement (10 of 10 swarms chose the best home, real bees 4 of 5), scouts drawn as honeybees in the replays; the front-page card from site/front-page-card.html at 86394e3
 This directory is a copy. Edit site/ in that repository, rebuild with site/build.py --publish and copy again; do not edit here.
 The front-page card comes from site/front-page-card.html in that repository.
 media/swarm.jpg (Spiceweasel81, CC BY-SA 4.0) and media/waggle.jpg (J. Tautz and M. Kleinhenz, CC BY 2.5) are from Wikimedia Commons and are credited on the page.
