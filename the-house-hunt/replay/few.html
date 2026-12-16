@@ -19,7 +19,7 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;}
 #replay-toggle:hover{border-color:var(--ink);}
 #replay-toggle:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
 </style>
-<canvas id="replay" role="img" aria-label="A replay of a real run: 200 AI scouts choosing between five nest boxes through a Marcus board. Box 5 is the big-entrance box, as roomy as the best but with an entrance four times as wide; box 4, the best box, could not be found before period 2. Only one in ten of the resting scouts, drawn by chance, could act each period, and every scout heard the dancers' reports. The swarm chose box 4 in period 14, the best box."></canvas>
+<canvas id="replay" role="img" aria-label="A replay of a real run: 200 AI scouts choosing between five nest boxes through a Marcus board. Box 5 is the big-entrance box, as roomy as the best but with an entrance four times as wide; box 4, the best box, could not be found before period 2. Only one in ten of the resting scouts, drawn by chance, could act each round, and every scout heard the dancers' reports. The swarm chose box 4 in period 14, the best box."></canvas>
 <div class="strip"><output id="replay-time"></output>
 <button type="button" id="replay-toggle" aria-pressed="true">Pause</button></div>
 <script>
@@ -124,7 +124,7 @@ function drawChart(g,t){
   for(const v of [0,ymax/2,ymax]){const y=y1-(y1-y0)*v/ymax;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x1,y);ctx.stroke();ctx.textAlign="right";ctx.fillText(String(v),x0-6,y+4);}
   const X=p=>x0+(x1-x0)*p/P,Y=v=>y1-(y1-y0)*v/ymax;
   ctx.textAlign="center";for(let p=0;p<=P;p+=TICK)ctx.fillText(String(p),X(p),y1+14);
-  ctx.fillText("period",(x0+x1)/2,y1+27);
+  ctx.fillText("round",(x0+x1)/2,y1+27);
   const upto=Math.min(P,g+Math.min(1,t/(STEP*MOVE)));
   D.boxes.forEach((b,k)=>{
     ctx.strokeStyle=b.colour;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(0),Y(0));
@@ -144,7 +144,7 @@ function drawBoard(g){
   const b=L.board;if(b.h<70)return;
   ctx.fillStyle=PANEL;ctx.strokeStyle=LINE2;ctx.lineWidth=1;roundRect(b.x,b.y,b.w,b.h,4);ctx.fill();ctx.stroke();
   ctx.fillStyle=INK;ctx.font=`600 15px ${SERIF}`;ctx.textAlign="left";ctx.fillText("On the Marcus board",b.x+12,b.y+21);
-  ctx.fillStyle=MUTE;ctx.font=`11.5px ${MONO}`;ctx.fillText(fit(L.wide?(D.panel_note||"the dances the scouts read at the start of this period"):(D.panel_note_short||"the dances read at the start of this period"),b.w-24),b.x+12,b.y+37);
+  ctx.fillStyle=MUTE;ctx.font=`11.5px ${MONO}`;ctx.fillText(fit(L.wide?(D.panel_note||"the dances the scouts read at the start of this round"):(D.panel_note_short||"the dances read at the start of this round"),b.w-24),b.x+12,b.y+37);
   const marks=D.marks[String(g+1)];const row=Math.min(30,(b.h-58)/5);
   D.boxes.forEach((bx,k)=>{
     const y=b.y+52+row*k+row*0.6,cnt=marks?marks.counts[k]:0;
@@ -152,13 +152,13 @@ function drawBoard(g){
     ctx.fillStyle=INK;ctx.font=`700 12px ${MONO}`;ctx.fillText(`site.${bx.n}`,b.x+27,y);
     ctx.font=`12px ${MONO}`;ctx.fillText(`${cnt} scout${cnt===1?"":"s"}`,b.x+82,y);
     if(L.wide&&marks&&marks.example[String(bx.n)]){
-      const ex=marks.example[String(bx.n)].replace(/period \d+: dancing for site \d+, /,"").replace(" periods of dance left"," periods of dance left");ctx.fillStyle=MUTE;
+      const ex=marks.example[String(bx.n)].replace(/period \d+: dancing for site \d+, /,"").replace(" periods of dance left"," rounds of dance left");ctx.fillStyle=MUTE;
       ctx.fillText(fit(ex,b.w-(b.x+165-b.x)-12),b.x+165,y);}
   });
   if(!marks&&b.y+52+row*5+8<=b.y+b.h-6){ctx.fillStyle=MUTE;ctx.font=`12px ${MONO}`;ctx.fillText("No scout is dancing yet.",b.x+12,b.y+52+row*5+8);}
   const q=D.quotes&&D.quotes[String(g+1)];
   if(q){const top=b.y+52+row*5+(marks?8:26),room=b.y+b.h-top-6,lh=15,max=Math.floor(room/lh);
-    if(max>=1){ctx.fillStyle=INK;ctx.font=`600 12px ${MONO}`;ctx.fillText("This period:",b.x+12,top+12);
+    if(max>=1){ctx.fillStyle=INK;ctx.font=`600 12px ${MONO}`;ctx.fillText("This round:",b.x+12,top+12);
       ctx.font=`12px ${MONO}`;ctx.fillStyle=BODY;
       wrap(q,b.w-24,Math.max(1,max-1)).forEach((line,i)=>ctx.fillText(line,b.x+12,top+12+lh*(i+1)));}}
 }
@@ -176,7 +176,7 @@ function frame(now){
   drawMap(g,g,t,lift);drawChart(g,t);drawBoard(g);
   const best=D.chosen===D.best,trap=D.trap!==undefined&&D.chosen===D.trap;
   const whereTo=best?(D.trap!==undefined?" for the best box.":" for the 40-litre box."):trap?", for the big-entrance box.":", for a 15-litre box.";
-  out.value=lift>0?(L.wide?`Quorum at box ${D.chosen}: ${D.at_sites[P-1][D.chosen-1]} scouts there. The swarm lifts off${whereTo}`:`Quorum at box ${D.chosen}: lift-off`):`Period ${g+1} of ${P}`+(D.awake&&D.awake[g]!==undefined?` · ${D.awake[g]} scouts awake`:"");
+  out.value=lift>0?(L.wide?`Quorum at box ${D.chosen}: ${D.at_sites[P-1][D.chosen-1]} scouts there. The swarm lifts off${whereTo}`:`Quorum at box ${D.chosen}: lift-off`):`Round ${g+1} of ${P}`+(D.awake&&D.awake[g]!==undefined?` · ${D.awake[g]} scouts awake`:"");
   if(lift>0.35){const msg=best?"The swarm chose the best box":trap?"The swarm chose the big-entrance box":"The swarm chose a 15-litre box";
     ctx.font=`600 16px ${SERIF}`;ctx.textAlign="center";const tw=ctx.measureText(msg).width;
     ctx.globalAlpha=Math.min(1,(lift-0.35)/0.3);ctx.fillStyle=PANEL;ctx.strokeStyle=best?"#3f5225":"#9c2b25";ctx.lineWidth=1.5;
