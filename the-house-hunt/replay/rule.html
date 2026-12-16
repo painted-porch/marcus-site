@@ -114,8 +114,26 @@ function drawMap(f,g,t,lift){
     let c=colour(mix<0.5?prev[i]:cur[i]);
     if(lift>0){const q=ease(Math.min(1,lift*(0.7+0.6*J[i].r)));const tx=target.x+Math.cos(J[i].b)*26*L.s*J[i].br,ty=target.y+Math.sin(J[i].b)*20*L.s*J[i].br;
       x=x+(tx-x)*q;y=y+(ty-y)*q;if(q>0.5)c=target.colour;}
-    ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,cur[i]==="0"&&lift===0?1.6:2.1,0,Math.PI*2);ctx.fill();
+    const code=mix<0.5?prev[i]:cur[i],moving=Math.hypot(x1-x0,y1-y0)>3&&mix>0.02&&mix<0.98;
+    let ang;
+    if(lift>0||moving){ang=lift>0?Math.atan2(target.y-y,target.x-x):Math.atan2(y1-y0,x1-x0);}
+    else if(code>="1"&&code<="5"){const bx=L.boxes[+code-1];ang=Math.atan2(bx.y-L.cy,bx.x-L.cx)+(reduce?0:Math.sin(t*0.03+J[i].w)*0.35);}
+    else ang=J[i].w*6.283;
+    bee(x,y,ang,c,code==="0"&&lift===0&&!moving?0.78:1);
   }
+}
+// One scout drawn as a small honeybee, head first along ang: the body in her box's colour (grey while resting),
+// dark bands and head, pale wings. The colour stays the largest part of the bee, so it still says which box.
+function bee(x,y,ang,c,k){
+  const s=L.s*k*1.2;ctx.save();ctx.translate(x,y);ctx.rotate(ang);
+  ctx.fillStyle="rgba(255,255,255,.5)";
+  ctx.beginPath();ctx.ellipse(-0.2*s,-1.55*s,1.5*s,0.7*s,-0.5,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.ellipse(-0.2*s,1.55*s,1.5*s,0.7*s,0.5,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(-1.5*s,0,2.9*s,1.75*s,0,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle="rgba(32,28,22,.55)";ctx.lineWidth=0.5*s;
+  for(const bx of [-2.7,-1.5]){ctx.beginPath();ctx.moveTo(bx*s,-1.45*s);ctx.lineTo(bx*s,1.45*s);ctx.stroke();}
+  ctx.fillStyle=INK;ctx.beginPath();ctx.arc(1.65*s,0,0.9*s,0,Math.PI*2);ctx.fill();
+  ctx.restore();
 }
 function drawChart(g,t){
   const c=L.chart,x0=c.x+36,x1=c.x+c.w-58,y0=c.y+22,y1=c.y+c.h-22,ymax=YMAX;

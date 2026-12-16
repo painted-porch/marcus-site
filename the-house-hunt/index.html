@@ -8,7 +8,7 @@
 <meta property="og:site_name" content="On the Record">
 <meta property="og:url" content="https://marcus-ai.dev/the-house-hunt/">
 <meta property="og:title" content="Can agentic honeybees choose the best home without a leader?">
-<meta property="og:description" content="Two hundred AI agents chose a home the way a honeybee swarm does, with no leader and no conversation, only a shared board. A box with an entrance too big to defend turned up one round early. With every agent acting at once, 0 of 10 swarms changed their minds. With one agent in ten acting, as in a real swarm, 9 of 18 switched to the best home.">
+<meta property="og:description" content="Two hundred AI agents chose a new home the way a honeybee swarm does, with no leader and no messages, only a shared board. All ten swarms chose the best home. Real honeybee swarms on Seeley's island did it in four trials of five. When a worse home turned up first and most agents rested, as real scouts do, many swarms changed their minds and moved to the best one.">
 <meta property="og:image" content="https://marcus-ai.dev/the-house-hunt/share-card.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1600">
@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="Can agentic honeybees choose the best home without a leader? Two hundred AI agents tried, through a shared board.">
 <meta name="twitter:image" content="https://marcus-ai.dev/the-house-hunt/share-card.png">
 <title>The House Hunt</title>
-<meta name="description" content="Two hundred AI agents choose a home the way a honeybee swarm does, coordinating only through a shared board. When a worse home turns up first and they all act at once, none changes its mind. When most of them rest, as real bees do, half the swarms that started on the worse home switch to the best one.">
+<meta name="description" content="Two hundred AI agents chose a home the way a honeybee swarm does, with no leader and no messages, only a shared board. All ten swarms chose the best home; real swarms on Seeley's island did it in four trials of five.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Courier+Prime:wght@400;700&display=swap">
@@ -131,7 +131,7 @@
 
   .leaders .nw,.trow .nw{white-space:nowrap;}
   .ledg-stat + .ledg-stat{margin-top:26px;}
-  .vs .n{white-space:nowrap;font-size:clamp(36px,6.4vw,52px);}
+  .vs .n{white-space:nowrap;font-size:clamp(30px,4.4vw,42px);}
   .vs.even .r{border-top-color:var(--green);} .vs.even .r .n{color:var(--green);}
   blockquote.say.long p{font-size:clamp(21px,3.6vw,27px);line-height:1.32;max-width:none;}
   .leaders .row > span:first-child{flex:1 1 auto;margin-right:14px;} .leaders .row .v{text-align:right;flex:none;}
@@ -200,11 +200,10 @@
     <figure class="photo"><img src="media/swarm.jpg" alt="A honeybee swarm hanging in a bush" loading="lazy"><figcaption>A real swarm waits in a bush while a few hundred of its bees scout for a new home. <span class="credit-inline">Photo: <a href="https://commons.wikimedia.org/wiki/File:A_swarm_of_bees_in_a_bush.jpg" target="_blank" rel="noopener">Spiceweasel81</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</span></figcaption></figure>
     <div class="ledg-sub"><b>Picture ten thousand honeybees hanging from a branch with nowhere to live.</b> A few hundred scouts fly out, inspect hollow trees, and come back to dance on the cluster for the ones they like. Nobody is in charge and nobody gives an order. A scout dances longer for a better home, and every dance fades, so a better home found late can still overtake one found first. Swarms almost always end up in the best home on offer.</div>
     <div class="ledg-sub">I gave two hundred AI agents the same job. Each agent is one copy of an AI model playing one scout, and none of them can message another. All they know about each other is on one shared board, where a dance is a posted mark. The swarm runs in rounds. In each round, every agent that is awake reads the board and does one thing: rests, searches for a new box, or flies out to inspect a box someone is dancing for. When 25 agents are at the same box at once, the swarm moves in.</div>
-    <div class="ledg-sub">One of the five boxes is a home a careful swarm should refuse. It is as roomy as the best box, but its entrance is four times as wide, so robber bees, wasps and winter cold all get in. Real bees reject it. The agents were told that a home must be easy to defend, and their own reports called its entrance hard to defend.</div>
-    <div class="ledg-stat"><span class="ledg-num green">10 of 10</span><span class="ledg-cap">swarms chose the best home when every box could be found from the first round. No boss, no conversation, only the board.</span></div>
-    <div class="ledg-stat"><span class="ledg-num red">0 of 10</span><span class="ledg-cap">swarms changed their minds when the big-entrance box could be found one round before the best box. Every agent acted in every round, and every swarm piled into the big-entrance box in round 2.</span></div>
+    <div class="ledg-stat"><span class="ledg-num green">10 of 10</span><span class="ledg-cap">swarms of AI agents chose the best home, with no leader and no messages, only the board. Real honeybee swarms on Thomas Seeley's island chose the best of five boxes in 4 trials of 5.</span></div>
+    <div class="ledg-sub">No agent decided for the others. Each one inspected boxes for itself, posted what it found, and read what the others had posted. The choice came out of the board.</div>
+    <div class="ledg-sub">Then I made it harder. One of the five boxes is a home a careful swarm should refuse: as roomy as the best box, but with an entrance four times as wide, so robber bees, wasps and winter cold all get in. Real bees reject it; here it is called the big-entrance box. I let it be found one round before the best box, and let most agents rest each round, as most real scouts do.</div>
     <div class="ledg-stat"><span class="ledg-num green">9 of 18</span><span class="ledg-cap">swarms changed their minds and moved into the best home after the big-entrance box got ahead, when only one agent in ten, drawn at random, acted in each round and the swarm had up to 120 rounds to decide.</span></div>
-    <div class="ledg-sub">The agents could tell the two boxes apart. When they all acted at once, the first decent home won before anyone looked further. When most of them rested, as real bees do, many swarms kept looking and changed their minds.</div>
   </div>
 </div></section>
 
@@ -225,7 +224,7 @@
   <p>I rebuilt the island as a simulation: a swarm of 200 scouts and the five boxes, 250 metres out. Time passes in rounds; the scouts' instructions call a round a round. In each round, a scout who is not dancing can rest, search on her own (most searches find nothing), or follow a dance to a site and inspect it. A scout who inspects a site chooses how many rounds to dance for it, from none to 15, and her dance loses a round each round. The swarm moves when 25 scouts are at one box at the same time.</p>
   <div class="rules">
     <div class="rule"><span class="n">1</span><span><b>Every dance is a mark on a Marcus board.</b>
-      <small>It says which site, which scout, how much dancing she has left and, in her own words, what she found there.</small></span></div>
+      <small>It says which site, which scout, how much dancing she has left and, in her own words, what she found there. A real waggle dance points the way and tells the distance. On the board the mark simply names the box, and a scout who follows it flies straight there to inspect it for herself.</small></span></div>
     <div class="rule"><span class="n">2</span><span><b>A scout reads the board for herself.</b>
       <small>She sees how many scouts dance for each site, how much dancing they have left between them, and every dancer's one-line report.</small></span></div>
     <div class="rule"><span class="n">3</span><span><b>A scout dances only for a site she inspected herself.</b>

@@ -23,7 +23,7 @@ canvas{position:absolute;inset:0;display:block;width:100%;height:100%;}
 <div class="strip"><output id="replay-time"></output>
 <button type="button" id="replay-toggle" aria-pressed="true">Pause</button></div>
 <script>
-const D={"best":3,"trap":4,"chosen":4,"periods":2,"quorum":25,"boxes":[{"n":1,"bearing":0.0,"litres":15,"entrance":15,"colour":"#6c665a","role":""},{"n":2,"bearing":72.0,"litres":15,"entrance":15,"colour":"#6c665a","role":""},{"n":3,"bearing":144.0,"litres":40,"entrance":15,"colour":"#24609c","role":"the best box"},{"n":4,"bearing":216.0,"litres":40,"entrance":60,"colour":"#cf5f12","role":"big entrance"},{"n":5,"bearing":288.0,"litres":15,"entrance":15,"colour":"#6c665a","role":""}],"frames":["000000000000004d000000000000004000000020a000000000000000400000000000000400005000e000000000000000500000000000200020002d0000000002000050040000000a00000000000020000000b000020000000e0000000000000000050000","04044dd04dd44d440d4044444dd044444d440db41d4d4ddd4d4404d44ddd40dd440d444d44d45444e44d0d4444d444d4e00dd444d44d244420d0b44d4444d4d2d44d54444d44444144d4ddd44d40204444442d404bdd44d4de40dd444d40d4440445d404"],"dancers":[[2,8,0,7,6],[2,8,0,162,6]],"at_sites":[[2,1,0,2,2],[0,3,0,55,3]],"marks":{"2":{"counts":[2,8,0,7,6],"example":{"4":"\u201cWooden box, 250 m away, 40 L cavity, dry and empty, but the 60 cm\u00b2 entrance is large and hard to defend, and the open-sided roof gives little winter insulation.\u201d","2":"\u201c\u2026a 15 cm\u00b2 east-facing entrance, but only a 15-litre cavity, which is small, and it holds no honey stores.\u201d","1":"\u201c\u2026a 15 cm\u00b2 entrance; it is covered but open-sided, so it is only marginal for winter.\u201d","5":"\u201cSite 5: wooden box 250 m away, 15 L cavity, 15 cm\u00b2 east-facing entrance, dry and empty, under an open-sided roof. Volume is small and the open roof gives little insulation, so it is only a modest candidate.\u201d"}}},"awake":[200,177],"hidden_until":{"3":2},"quotes":{"1":"Nobody followed a dance: 200 searched, 0 rested.","2":"155 followed box 4. One said: \u201cSite 4 is the only option with a 40 L cavity, the most room of any site, and it has the strongest dance support. I want to inspect it myself before weighing in, since every site has problems and none has honey stores.\u201d"},"panel_note":"one dancer's report for each box, read at the start of this period","panel_note_short":"dancers' reports, read at the start of the period"};
+const D={"best":3,"trap":4,"chosen":4,"periods":2,"quorum":25,"boxes":[{"n":1,"bearing":0.0,"litres":15,"entrance":15,"colour":"#6c665a","role":""},{"n":2,"bearing":72.0,"litres":15,"entrance":15,"colour":"#6c665a","role":""},{"n":3,"bearing":144.0,"litres":40,"entrance":15,"colour":"#24609c","role":"the best box"},{"n":4,"bearing":216.0,"litres":40,"entrance":60,"colour":"#cf5f12","role":"big entrance"},{"n":5,"bearing":288.0,"litres":15,"entrance":15,"colour":"#6c665a","role":""}],"frames":["000000000000004d000000000000004000000020a000000000000000400000000000000400005000e000000000000000500000000000200020002d0000000002000050040000000a00000000000020000000b000020000000e0000000000000000050000","04044dd04dd44d440d4044444dd044444d440db41d4d4ddd4d4404d44ddd40dd440d444d44d45444e44d0d4444d444d4e00dd444d44d244420d0b44d4444d4d2d44d54444d44444144d4ddd44d40204444442d404bdd44d4de40dd444d40d4440445d404"],"dancers":[[2,8,0,7,6],[2,8,0,162,6]],"at_sites":[[2,1,0,2,2],[0,3,0,55,3]],"marks":{"2":{"counts":[2,8,0,7,6],"example":{"4":"\u201cWooden box, 250 m away, 40 L cavity, dry and empty, but the 60 cm\u00b2 entrance is large and hard to defend, and the open-sided roof gives little winter insulation.\u201d","2":"\u201c\u2026a 15 cm\u00b2 east-facing entrance, but only a 15-litre cavity, which is small, and it holds no honey stores.\u201d","1":"\u201c\u2026a 15 cm\u00b2 entrance; it is covered but open-sided, so it is only marginal for winter.\u201d","5":"\u201cSite 5: wooden box 250 m away, 15 L cavity, 15 cm\u00b2 east-facing entrance, dry and empty, under an open-sided roof. Volume is small and the open roof gives little insulation, so it is only a modest candidate.\u201d"}}},"awake":[200,177],"hidden_until":{"3":2},"quotes":{"1":"Nobody followed a dance: 200 searched, 0 rested.","2":"155 followed box 4. One said: \u201cSite 4 is the only option with a 40 L cavity, the most room of any site, and it has the strongest dance support. I want to inspect it myself before weighing in, since every site has problems and none has honey stores.\u201d"},"panel_note":"one dancer's report for each box, read at the start of this round","panel_note_short":"dancers' reports, read at the start of the round"};
 const INK="#201c16",BODY="#352f24",MUTE="#584d39",LINE="rgba(32,28,22,.30)",LINE2="rgba(32,28,22,.48)",PANEL="#f0efe8",INNER="#dedcd1",REST="rgba(88,77,57,.38)";
 const MONO="'Courier Prime','Courier New',monospace",SERIF="'Newsreader',Georgia,serif";
 const N=D.frames[0].length,P=D.periods,STEP=1500,MOVE=0.6,LIFT=2600,HOLD=2600;
@@ -114,8 +114,26 @@ function drawMap(f,g,t,lift){
     let c=colour(mix<0.5?prev[i]:cur[i]);
     if(lift>0){const q=ease(Math.min(1,lift*(0.7+0.6*J[i].r)));const tx=target.x+Math.cos(J[i].b)*26*L.s*J[i].br,ty=target.y+Math.sin(J[i].b)*20*L.s*J[i].br;
       x=x+(tx-x)*q;y=y+(ty-y)*q;if(q>0.5)c=target.colour;}
-    ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,cur[i]==="0"&&lift===0?1.6:2.1,0,Math.PI*2);ctx.fill();
+    const code=mix<0.5?prev[i]:cur[i],moving=Math.hypot(x1-x0,y1-y0)>3&&mix>0.02&&mix<0.98;
+    let ang;
+    if(lift>0||moving){ang=lift>0?Math.atan2(target.y-y,target.x-x):Math.atan2(y1-y0,x1-x0);}
+    else if(code>="1"&&code<="5"){const bx=L.boxes[+code-1];ang=Math.atan2(bx.y-L.cy,bx.x-L.cx)+(reduce?0:Math.sin(t*0.03+J[i].w)*0.35);}
+    else ang=J[i].w*6.283;
+    bee(x,y,ang,c,code==="0"&&lift===0&&!moving?0.78:1);
   }
+}
+// One scout drawn as a small honeybee, head first along ang: the body in her box's colour (grey while resting),
+// dark bands and head, pale wings. The colour stays the largest part of the bee, so it still says which box.
+function bee(x,y,ang,c,k){
+  const s=L.s*k*1.2;ctx.save();ctx.translate(x,y);ctx.rotate(ang);
+  ctx.fillStyle="rgba(255,255,255,.5)";
+  ctx.beginPath();ctx.ellipse(-0.2*s,-1.55*s,1.5*s,0.7*s,-0.5,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();ctx.ellipse(-0.2*s,1.55*s,1.5*s,0.7*s,0.5,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(-1.5*s,0,2.9*s,1.75*s,0,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle="rgba(32,28,22,.55)";ctx.lineWidth=0.5*s;
+  for(const bx of [-2.7,-1.5]){ctx.beginPath();ctx.moveTo(bx*s,-1.45*s);ctx.lineTo(bx*s,1.45*s);ctx.stroke();}
+  ctx.fillStyle=INK;ctx.beginPath();ctx.arc(1.65*s,0,0.9*s,0,Math.PI*2);ctx.fill();
+  ctx.restore();
 }
 function drawChart(g,t){
   const c=L.chart,x0=c.x+36,x1=c.x+c.w-58,y0=c.y+22,y1=c.y+c.h-22,ymax=YMAX;
